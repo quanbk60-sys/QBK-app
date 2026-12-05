@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QBK">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Quỹ QBK</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--card2:#1e222b;--line:#262b35;--ink:#e7e9ee;--ink2:#c3c9d3;--muted:#a3abb8;
+--blue:#2f81f7;--blue2:#7ab4ff;--green:#4fd1b5;--red:#ff8a80;--amber:#f5c27a;--amberbg:#2a1e10}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button{font-family:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 0 10px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;margin:0;letter-spacing:-.2px}.sub{font-size:12px;color:var(--muted)}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+display:flex;align-items:center;justify-content:center;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--card2);border-radius:10px;padding:10px;min-width:0}
+.tile .k{font-size:11px;color:var(--muted)}.tile .v{font-size:15px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.long{background:#0f3a33;color:var(--green)}.short{background:#3a1515;color:var(--red)}
+.chip{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);color:var(--ink2)}
+.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.runbar{display:flex;gap:10px;align-items:flex-start;background:#132a47;border:1px solid #23466f;color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0}
+.runbar.ok{background:#10301f;border-color:#1f5c37}.runbar.warn{background:var(--amberbg);border-color:#4a3216}
+.runbar .sub{margin-top:2px;word-break:break-word}
+.spin{width:16px;height:16px;border:2px solid var(--blue2);border-top-color:transparent;border-radius:50%;animation:qspin 1s linear infinite;flex:none;margin-top:1px}
+@keyframes qspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.banner{background:var(--amberbg);border:1px solid #4a3216;color:var(--amber);border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.av{width:30px;height:30px;border-radius:8px;background:#232833;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.agent .n{font-size:12px;font-weight:600;margin-top:6px}.agent .s{font-size:11px;color:var(--muted);margin-top:2px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}.bar>div{height:8px;background:var(--blue)}
+pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;line-height:1.5;color:var(--ink2);margin:0}
+img.chart{width:100%;border-radius:10px;margin:10px 0;border:1px solid var(--line)}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:13px;cursor:pointer}
+.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cmd{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cmd code{flex:1;background:var(--card2);border-radius:8px;padding:10px;font-size:13px;color:var(--blue2)}
+.btn{height:44px;padding:0 14px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #343a46;color:var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid #1e222b;padding:6px 8px calc(10px + env(safe-area-inset-bottom));z-index:6}
+nav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+nav button{height:52px;border:none;background:transparent;color:#8b94a3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:600;cursor:pointer;padding:0 2px;min-width:0}
+nav button.on{color:var(--blue2)}
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.lock .box{width:100%;max-width:360px;text-align:center}
+.lock input[type=password]{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px;margin:14px 0 10px}
+.lock label{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:14px}
+.logo{width:64px;height:64px;border-radius:18px;background:#1b3354;color:var(--blue2);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+textarea,.inp{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:12px;font-size:15px;font-family:inherit}
+textarea{min-height:76px;resize:vertical}.inp{height:44px}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.red{background:transparent;border:1px solid #5a2a2a;color:var(--red)}
+.reply{border-top:1px solid var(--line);padding:10px 0}.reply b{font-size:13px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:16px 0}
+.hidden{display:none!important}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:8px 0}
+.stack>div{height:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
+.khoi{font-size:12px;font-weight:700;color:var(--blue2);margin:14px 0 6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl td,.tbl th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.tbl th{font-size:11px;color:var(--muted);font-weight:600}
+.scrollx{overflow-x:auto}
+.dept{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.dept .row b{font-size:15px}.dept .sub{margin-top:4px}
+.zone{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.score{font-weight:700;min-width:34px;text-align:right}
+svg.spark{width:100%;height:70px;display:block}
+.big{font-size:28px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 4px;position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:4}
+.seg button{height:38px;border:none;border-radius:9px;background:transparent;color:var(--ink2);font-size:14px;font-weight:700;cursor:pointer}
+.seg button.on.spot{background:#3b2a5a;color:#d9c2ff}.seg button.on.futures{background:#17345c;color:var(--blue2)}
+.tile.sp{border-left:3px solid #b58cf0}.tile.fu{border-left:3px solid var(--blue2)}
+.room.sp{border-top:3px solid #b58cf0}.room.fu{border-top:3px solid var(--blue2)}
+.chk{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.chk .n{color:var(--ink2)}.chk b{text-align:right;font-variant-numeric:tabular-nums}
+.lamp{width:10px;height:10px;border-radius:50%;background:var(--green)}.lamp.warn{background:var(--amber)}.lamp.bad{background:var(--red)}
+.desk{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vz{padding:12px 0;border-bottom:1px solid var(--line)}.vz:last-child{border-bottom:none;padding-bottom:0}
+.vz .coin{font-size:17px}.vz .gia{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;margin-left:6px}
+.vzi{background:var(--card2);border-radius:10px;padding:10px 12px;margin-top:8px}
+.rng{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.st{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.dm-top{background:#10301f;border-color:#2e8b57;color:var(--green)}.dm-ok{border-color:#1f5c37;color:var(--green)}
+.dm-gom{border-color:#24508a;color:var(--blue2)}.dm-wait{border-color:#4a3216;color:var(--amber)}.dm-bad{border-color:#5a2a2a;color:var(--red)}
+.dmr{padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.dmr:last-child{border-bottom:none}
+.dbar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.dbar>i{display:block;height:6px;background:var(--blue)}
+.gom{background:#0f2238;border:1px solid #24508a;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px;line-height:1.5}
+.st.in{background:#0f3a33;color:var(--green)}.st.near{background:var(--amberbg);color:var(--amber)}.st.out{background:#3a1515;color:var(--red)}
+.str{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:6px;border-radius:2px;background:var(--line)}.dots i.on{background:#b58cf0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip.ob{border-color:#5b3f8a;color:#d9c2ff}.chip.fib{border-color:#24508a;color:var(--blue2)}.chip.kl{border-color:#5a4220;color:var(--amber)}
+.chip.ht{border-color:#1d4d44;color:var(--green)}.chip.fvg{border-color:#5a2a48;color:#f3a6d0}.chip.tm{border-color:#1d4d44;color:#8fe3d2}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card2);border-radius:10px;padding:4px;margin:4px 0 4px}
+.seg2 button{height:36px;border:none;border-radius:8px;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer}
+.seg2 button.on{background:#3b2a5a;color:#d9c2ff}
+.den{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;font-weight:600;line-height:1.45}
+.den.XANH{background:#10301f;border:1px solid #1f5c37;color:var(--green)}.den.VANG{background:var(--amberbg);border:1px solid #4a3216;color:var(--amber)}
+.den.DO{background:#3a1515;border:1px solid #5a2a2a;color:var(--red)}.den.THIEU{background:var(--card2);border:1px solid var(--line);color:var(--ink2)}
+.ticks{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:6px}.ticks .y{color:var(--green)}.ticks .n{color:var(--red)}
+.abar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.abar>i{display:block;height:8px;background:#b58cf0}.abar>i.hi{background:var(--green)}
+.hold{padding:10px 0;border-bottom:1px solid var(--line)}.hold:last-child{border-bottom:none}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}.lg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+<div id="lock" class="lock">
+  <form class="box" id="lockForm">
+    <div class="logo" aria-hidden="true">Q</div>
+    <h1>Quỹ QBK</h1>
+    <div class="sub">Dữ liệu đã mã hóa · nhập mật khẩu app</div>
+    <label for="pw" class="sr-only">Mật khẩu</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu app" required>
+    <label><input type="checkbox" id="remember"> Ghi nhớ trên máy này</label>
+    <button class="btn" style="width:100%" type="submit">Mở</button>
+    <p id="lockMsg" class="sub bad" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header><div class="wrap">
+    <div><h1>Quỹ QBK</h1><div class="sub" id="updated"></div></div>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="refresh" aria-label="Tải lại dữ liệu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+      <button class="icon-btn" id="settings" aria-label="Cài đặt gửi lệnh">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button class="icon-btn" id="logout" aria-label="Khóa app">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </button>
+    </div>
+  </div></header>
+  <main class="wrap" id="view"></main>
+  <nav aria-label="Điều hướng chính"><div class="in" id="tabs"></div></nav>
+</div>
+
+<script>
+"use strict";
+const TABS = [
+  ["tong", "Tổng quan", '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'],
+  ["quy", "Quỹ", '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'],
+  ["hop", "Họp", '<path d="M4 5h16v11H9l-5 4z"/>'],
+  ["lenh", "Lệnh", '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'],
+  ["tk", "Thanh khoản", '<path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z"/>'],
+  ["so", "Sổ sách", '<path d="M4 19h16"/><path d="M7 15V9M12 15V5M17 15v-4"/>'],
+];
+let DATA = null, PASS = null, TAB = "tong", FILTER = "mo", TOKEN = null, TKSORT = "hang", TKQ = "", DESK = null, SPOTLOC = "tat";
+const DESK_GRADES = {AI: ["F"], E: ["E"]};
+const DESK_TEN = {E: "Bàn E · code", AI: "Bàn AI · họp"};
+const deskOf = (g) => (g === "E" ? "E" : "AI");
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = (x, d = 2) => (x === null || x === undefined) ? "–" : Number(x).toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x) => (x === null || x === undefined) ? "–" : Math.round(x * 100) + "%";
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+                set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+
+// ---------- giải mã (AES-256-GCM, khóa PBKDF2-SHA256, khớp qbk/crypto_box.py) ----------
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decrypt(box, pass) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(box.salt), iterations: box.iter, hash: "SHA-256"},
+                                            base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(box.iv)}, key, b64(box.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function load(pass) {
+  const r = await fetch("data.enc.json?t=" + Date.now(), {cache: "no-store"});
+  if (!r.ok) throw new Error("Chưa có dữ liệu (lần chạy đầu chưa xong?)");
+  return normalize(await decrypt(await r.json(), pass));
+}
+// dữ liệu bản cũ (trước khi chia Spot / Futures) vẫn mở được; lần chạy GitHub kế tiếp sẽ có đủ trường mới
+function normalize(d) {
+  const q = d.quy;
+  if (q) {
+    const n = q.nav;
+    q.ty_le = q.ty_le || Object.fromEntries(Object.entries(q.ban || {}).map(([k, x]) => [k, x.ty_le]));
+    n.spot = n.spot || {gia_tri: 0, von: 0, tien_mat: 0, lai: 0};
+    n.futures = n.futures || {von: n.nav, lai: (n.lai_da_dong || 0) + (n.lai_tam_tinh || 0), long: 0, short: 0, don_bay: 0};
+    n.phien = n.phien || "1"; q.gioi_han = q.gioi_han || {}; q.kiem_soat = q.kiem_soat || []; q.dong_tien = q.dong_tien || [];
+    if (n.lai_pct === undefined) n.lai_pct = null;
+    if (n.giu_btc_pct === undefined) n.giu_btc_pct = null;
+  }
+  d.lenh = d.lenh || []; d.su_kien = d.su_kien || []; d.nhan_su = d.nhan_su || [];
+  return d;
+}
+
+// ---------- màn hình ----------
+function pill(h) { return `<span class="pill ${h === "LONG" ? "long" : "short"}">${esc(h)}</span>`; }
+function statusClass(code) { return {THANG: "ok", THUA: "bad", HUY: "", DANG_CHAY: "warn", CHO_KHOP: ""}[code] || ""; }
+function copyBtn(cmd) { return `<div class="cmd"><code>${esc(cmd)}</code><button class="btn ghost" data-copy="${esc(cmd)}">Chép</button></div>`; }
+
+// ---------- Spot / Futures: một công tắc dùng chung cho các tab Họp, Lệnh, Thanh khoản, Sổ sách ----------
+let MODE = store.get("qbk_mode") === "spot" ? "spot" : "futures";
+const MODE_TABS = ["hop", "lenh", "tk", "so"];
+function modeSwitch() {
+  return `<div class="seg" role="group" aria-label="Chọn phòng">${[["spot", "Spot"], ["futures", "Futures"]].map(([k, t]) =>
+    `<button data-mode="${k}" class="${MODE === k ? "on " + k : ""}" aria-pressed="${MODE === k}">${t}</button>`).join("")}</div>`;
+}
+const sign = (x, d = 2) => (x === null || x === undefined) ? "–" : (x >= 0 ? "+" : "") + num(x, d);
+const cls = (x) => x === null || x === undefined ? "" : x >= 0 ? "ok" : "bad";
+// một dòng kiểm tra: tên · giá trị / giới hạn · đèn (ok = xanh, warn = vàng khi ≥ 70% giới hạn, bad = đỏ khi vượt)
+function check(name, value, limit, txt, invert) {
+  let st = "ok";
+  if (limit !== null && limit !== undefined && value !== null && value !== undefined) {
+    const r = Math.abs(value) / Math.abs(limit);
+    st = invert ? (r <= 1 ? "bad" : "ok") : (r >= 1 ? "bad" : r >= 0.7 ? "warn" : "ok");
+  }
+  return `<div class="chk"><span class="lamp ${st}" aria-hidden="true"></span><span class="n">${name}</span><b class="${st === "ok" ? "" : st}">${txt}</b></div>`;
+}
+function flag(st, name, txt) {
+  return `<div class="chk"><span class="lamp ${st}" aria-hidden="true"></span><span class="n">${name}</span><b class="${st === "ok" ? "" : st}">${txt}</b></div>`;
+}
+
+function viewTong(d) {
+  const m = d.thi_truong, ai = d.chi_phi_ai, q = d.quy;
+  const pending = d.lenh.filter((o) => o.nhanh !== "CODE" && !["C","D","E","R"].includes(o.hang) && o.giam_doc === "Duyệt" && o.chu === "Chưa trả lời" && ["CHO_KHOP","DANG_CHAY"].includes(o.ma_trang_thai));
+  let h = "";
+  const today = new Date().getDay();
+  if (today === 0 || today === 6) h += `<div class="banner">Cuối tuần · thanh khoản mỏng, chỉ là lưu ý để cân nhắc</div>`;
+  if (q && q.chi_spot) {
+    const n = q.nav, sp = q.spot || {}, fw = d.futures, sc = d.spot_code;
+    const A = d.spot_a, ac = A && A.code, wait = A ? A.ai.cho_duyet.filter((x) => !x.chu) : [];
+    h += `<section class="card"><div class="row"><b>Quỹ QBK · Phòng Spot</b><button class="btn ghost" style="height:34px" data-tab="quy">Kiểm tra quỹ</button></div>
+      <div class="row" style="margin-top:8px;align-items:flex-end"><div><div class="k sub">NAV · USD ảo</div><div class="big">${num(n.nav)}</div></div>
+      <div style="text-align:right"><div class="${cls(n.lai_pct)}" style="font-weight:700">${sign(n.lai_pct)}%</div><div class="sub">giữ BTC ${n.giu_btc_pct === null ? "–" : sign(n.giu_btc_pct) + "%"}</div></div></div>
+      <div class="grid2" style="margin-top:10px"><div class="tile sp"><div class="k">Sổ Spot quỹ · tiền mặt ${num(sp.tien_mat ?? n.spot.tien_mat, 0)}</div><div class="v">${num(sp.von ?? n.spot.gia_tri)}</div><div class="k ${cls(n.spot.lai)}">${sign(n.spot.lai)}</div></div>
+      ${ac ? `<div class="tile sp"><div class="k">Spot A code · ngoài quỹ</div><div class="v">${num(ac.gia_tri)}</div><div class="k ${cls(ac.lai_pct)}">${sign(ac.lai_pct)}% · ${ac.vi_the.length ? ac.vi_the.map((p) => esc(p.coin)).join(", ") : "tiền mặt"}</div></div>` : ""}
+      ${fw ? `<div class="tile fu"><div class="k">Futures ảo · ngoài quỹ</div><div class="v" style="font-size:14px">E ${num(fw.ban.E.so_du, 0)} · AI ${num(fw.ban.F.so_du, 0)}</div><div class="k">${fw.dang_mo} lệnh mở · ${num(fw.rui_ro_moi_lenh, 0)}$/lệnh</div></div>` : ""}</div>
+      ${A ? `<div class="den ${esc(A.den || "THIEU")}" style="margin-bottom:0"><div class="row"><span>${DEN_ICON[A.den] || "⚪"} ${esc(A.den_ten || "Chưa chấm điểm")}</span><button class="btn ghost" style="height:30px" data-goto="lenh:spot">Xem</button></div>
+        <div class="sub" style="font-weight:400;margin-top:2px">${(() => { const ok = A.ung_vien.filter((r) => r.du.diem && r.du.sma && r.du.den); return ok.length ? `Đủ điều kiện mua: ${ok.map((r) => esc(r.coin)).join(", ")}` : "Chưa coin nào đủ điều kiện mua"; })()} · ${A.ung_vien.length} coin Điểm A ≥ ${num(A.nguong.mua, 0)}${A.che_do !== "chay" ? " · đang chạy thử" : ""}</div></div>` : ""}
+      ${wait.length ? `<div class="banner"><div class="row"><b>PM Spot chờ anh duyệt: ${wait.map((x) => esc(x.coin)).join(", ")}</b><button class="btn ghost" style="height:30px" data-goto="lenh:spot:ai">Duyệt</button></div></div>` : ""}
+      ${sp.ngung_mua ? `<div class="banner">Bàn Spot AI đang ngừng mua (sụt quá giới hạn)</div>` : ""}</section>`;
+  } else if (q) {
+    const n = q.nav, sp = q.spot || {}, fu = n.futures || {};
+    h += `<section class="card"><div class="row"><b>Quỹ QBK</b><button class="btn ghost" style="height:34px" data-tab="quy">Kiểm tra quỹ</button></div>
+      <div class="row" style="margin-top:8px;align-items:flex-end"><div><div class="k sub">NAV · USD ảo</div><div class="big">${num(n.nav)}</div></div>
+      <div style="text-align:right"><div class="${cls(n.lai_pct)}" style="font-weight:700">${sign(n.lai_pct)}%</div><div class="sub">giữ BTC ${n.giu_btc_pct === null ? "–" : sign(n.giu_btc_pct) + "%"}</div></div></div>
+      <div class="grid2" style="margin-top:10px"><div class="tile sp"><div class="k">Spot ${num(q.ty_le.SPOT || 0, 0)}%</div><div class="v">${num(sp.von ?? n.spot.gia_tri)}</div><div class="k ${cls(n.spot.lai)}">${sign(n.spot.lai)}</div></div>
+      <div class="tile fu"><div class="k">Futures ${num((q.ty_le.AI || 0) + (q.ty_le.E || 0), 0)}%</div><div class="v">${num(fu.von)}</div><div class="k ${cls(fu.lai)}">${sign(fu.lai)}</div></div></div>
+      ${q.canh_bao ? `<div class="banner">${esc(q.canh_bao)}</div>` : ""}${sp.ngung_mua ? `<div class="banner">Bàn Spot AI đang ngừng mua (sụt quá giới hạn)</div>` : ""}${q.de_xuat_cio ? `<div class="banner">CIO có đề xuất chia vốn chờ bạn duyệt · tab Quỹ</div>` : ""}</section>`;
+  }
+  if (m) {
+    h += `<section class="card"><div class="row"><div class="label" style="margin:0">Thị trường</div><span class="sub">${esc(m.luc)}</span></div>
+      <div class="row" style="margin:8px 0 12px"><div style="font-size:22px;font-weight:700">${esc(m.ma)}</div><div style="font-size:20px;font-weight:700">${num(m.gia)}</div></div>
+      <div class="grid2">${["4h","1h"].map((tf) => { const k = m.khung[tf]; return `<div class="tile"><div class="k">${tf.toUpperCase()}</div>
+        <div class="v" style="font-size:13px">Swing ${esc(k.swing)} · Internal ${esc(k.internal)}</div>
+        <div class="k" style="margin-top:4px">Vùng ${esc(k.vung)}${k.pd ? ` · ${esc(k.pd.dinh_loai)} ${num(k.pd.dinh,0)} / ${esc(k.pd.day_loai)} ${num(k.pd.day,0)}` : ""}</div></div>`; }).join("")}</div>
+      ${(m.vung_code || []).length ? `<div class="label" style="margin-top:12px">Radar Bàn AI · vùng ứng viên, chưa phải lệnh (gõ /hop để họp)</div>
+      ${m.vung_code.map((z) => `<div class="sub" style="margin-top:4px">${z.hang === "F" ? `${esc(z.loai)} ${pill(z.huong)} ${num(z.bottom)} – ${num(z.top)}${z.cach_gia_pct !== null && z.cach_gia_pct !== undefined ? ` · cách giá ${num(z.cach_gia_pct, 2)}%` : ""}` : `Lệnh ${esc(z.hang)} ${pill(z.huong)} OB 1H ${num(z.bottom)} – ${num(z.top)}${z.entry ? ` · Entry ${num(z.entry)} SL ${num(z.sl)}` : ""}`}</div>`).join("")}
+      <div class="sub" style="margin-top:6px">Radar chỉ gợi ý. Khi họp, Kỹ thuật tự tìm vùng, tự đặt Entry / SL (lệnh F).</div>` : ""}</section>`;
+  }
+  const fwt = d.futures;
+  if (fwt) {
+    const desk = (k, b) => `<div class="tile"><div class="k">${esc(b.ten)}</div><div class="v ${cls(b.so_du - b.von)}">${num(b.so_du)}</div>
+      <div class="k">${b.so_lenh} lệnh · ${sign(b.tong_r)}R · ${b.dang_mo} mở</div></div>`;
+    const eWait = fwt.ban.E.cho_khop || [];
+    h += `<section class="card"><div class="row"><div class="label" style="margin:0">Phòng Futures · 2 bàn ví ảo</div><button class="btn ghost" style="height:34px" data-goto="so:futures">So sánh</button></div>
+      <div class="grid2" style="margin-top:8px">${desk("E", fwt.ban.E)}${desk("F", fwt.ban.F)}</div>
+      <div class="label" style="margin-top:12px">Bàn E · vùng chờ khớp (${eWait.length})</div>
+      ${eWait.length ? eWait.map((o) => `<div class="sub" style="margin-top:4px">#${o.so} ${pill(o.huong)} Entry ${num(o.entry)} · SL ${num(o.sl)} · ${o.tp === null || o.tp === undefined ? "dời SL" : "TP " + num(o.tp)}</div>`).join("") : `<div class="sub">Không có lệnh E chờ khớp</div>`}</section>`;
+  }
+  h += `<section class="card"><div class="label">Futures · chờ bạn duyệt (${pending.length})</div>`;
+  h += pending.length ? pending.map((o) => `<div class="tile" style="margin-bottom:8px">
+      <div class="row"><div><b>#${o.id} · Lệnh ${esc(o.hang)}</b> ${pill(o.huong)}</div><span class="sub">${esc(o.luc)}</span></div>
+      <div class="grid3" style="margin-top:8px"><div><div class="k">Entry</div><b>${num(o.entry)}</b></div><div><div class="k">SL</div><b class="bad">${num(o.sl)}</b></div><div><div class="k">TP</div><b class="ok">${o.tp === null || o.tp === undefined ? "dời SL" : num(o.tp)}</b></div></div>
+      <div class="sub" style="margin-top:6px">${o.tp === null || o.tp === undefined ? "không TP" : "RR 1:" + num(o.rr)} · KL ${num(o.khoi_luong,0)} USDT · ${esc(o.trang_thai)}</div>
+      <div class="grid2" style="margin-top:10px"><button class="btn" data-send="/duyet ${o.id}">Duyệt</button><button class="btn red" data-send="/bo ${o.id}">Bỏ</button></div></div>`).join("") : `<div class="empty">Không có lệnh chờ duyệt</div>`;
+  h += `</section>`;
+  h += composer(d);
+  const PH = [["spot", "Phòng Spot"], ["futures", "Phòng Futures"], ["chung", "Khối dùng chung · độc lập với hai phòng"]];
+  h += `<details class="card"><summary class="row"><div class="label" style="margin:0">Nhân sự · ${d.nhan_su.length} vị trí</div><span class="sub">bấm để xem</span></summary>
+    ${PH.map(([k, t]) => { const xs = d.nhan_su.filter((a) => (a.phong || "chung") === k); return xs.length ? `<div class="khoi">${t}</div><div class="grid2">${xs.map((a) => `<div class="agent"><div class="row"><div class="av">${esc(a.viet_tat)}</div><span class="chip">${esc(a.ai)}</span></div>
+      <div class="n">${esc(a.ten)}</div><div class="s">${esc(a.viec)}</div><div class="s">${esc(a.trang_thai)}</div>
+      ${a.diem ? `<div class="s">Điểm tháng ${num(a.diem.diem,1)} · đúng ${pct(a.diem.ty_le)}${a.diem.bia ? ` · <span class="bad">bịa ${a.diem.bia}</span>` : ""}</div>` : ""}</div>`).join("")}</div>` : ""; }).join("")}</details>`;
+  const aiu = ai.tran ? Math.min(100, ai.thang / ai.tran * 100) : 0;
+  h += `<section class="card"><div class="row"><b>Chi phí AI tháng</b><span>${num(ai.thang,3)} / ${num(ai.tran,0)} USD</span></div>
+    <div class="bar"><div style="width:${aiu}%;background:${aiu >= 80 ? "#f0883e" : "var(--blue)"}"></div></div>
+    <div class="sub">AI chỉ dùng cho việc cần nhận định (họp Bàn AI khi chủ gõ /hop, PM Spot khi có điểm mua / bán, CIO tháng). Tính toán, Risk, sổ sách đều là code, 0$.</div></section>`;
+  h += `<section class="card"><div class="label">Thông báo gần đây</div>${d.thong_bao.slice(0, 10).map((n) =>
+      `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span style="font-size:13px">${esc(n.tieu_de)}</span><span class="sub" style="white-space:nowrap">${esc(n.luc)}</span></div>`).join("") || `<div class="empty">Chưa có</div>`}</section>`;
+  return h;
+}
+
+const DESK_COLORS = {SPOT: "#b58cf0", AI: "#7ab4ff", E: "#4fd1b5", R: "#f5c27a", C: "#c792ea", D: "#ff8a80"};
+function spark(rows) {
+  if (!rows || rows.length < 2) return `<div class="empty">Đường NAV hiện khi có từ 2 ngày dữ liệu</div>`;
+  const v = rows.map((r) => r.nav_unit), lo = Math.min(...v), hi = Math.max(...v), span = (hi - lo) || 1;
+  const pts = v.map((x, i) => `${(i / (v.length - 1) * 300).toFixed(1)},${(62 - (x - lo) / span * 54).toFixed(1)}`).join(" ");
+  const last = pts.split(" ").pop().split(",");
+  return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="Giá đơn vị quỹ theo ngày, từ ${num(v[0],4)} tới ${num(v[v.length-1],4)}">
+    <line x1="0" y1="62" x2="300" y2="62" stroke="#262b35" stroke-width="1"/><polyline points="0,70 ${pts} 300,70" fill="rgba(122,180,255,.12)" stroke="none"/>
+    <polyline points="${pts}" fill="none" stroke="#7ab4ff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="#7ab4ff"/></svg>
+    <div class="row sub"><span>${esc(rows[0].day)} · ${num(v[0],4)}</span><span>${esc(rows[rows.length-1].day)} · ${num(v[v.length-1],4)}</span></div>`;
+}
+function viewQuy(d) {
+  const q = d.quy;
+  if (!q) return `<div class="card empty">Chế độ quỹ đang tắt (fund.enabled trong config.yaml)</div>`;
+  const n = q.nav, g = q.gioi_han, sp = q.spot || {}, fu = n.futures || {};
+  const desks = Object.entries(q.ban), dis = !TOKEN ? "disabled" : "";
+  let h = `<section class="card"><div class="label">Quỹ QBK · phiên ${esc(n.phien)} · từ ${esc((n.tu_luc || "").slice(0, 10))} · USD ảo</div>
+    <div class="row" style="align-items:flex-end"><div><div class="big">${num(n.nav)}</div><div class="sub">giá đơn vị ${num(n.gia_don_vi,4)} · ${num(n.don_vi,2)} đơn vị</div></div>
+    <div style="text-align:right"><div class="${cls(n.lai_pct)}" style="font-size:18px;font-weight:700">${sign(n.lai_pct)}%</div><div class="sub">giữ BTC ${n.giu_btc_pct === null ? "–" : sign(n.giu_btc_pct) + "%"}</div></div></div>
+    ${spark(q.lich_su)}
+    <div class="stack" role="img" aria-label="Chia vốn">${Object.entries(q.ty_le).map(([k, v]) => `<div style="width:${v}%;background:${DESK_COLORS[k] || "#8b94a3"}"></div>`).join("")}</div>
+    <div class="legend">${Object.entries(q.ty_le).map(([k, v]) => `<span><span class="dot" style="background:${DESK_COLORS[k] || "#8b94a3"}"></span>${k === "SPOT" ? "Spot" : "Bàn " + esc(k)} ${num(v,0)}%</span>`).join("")}</div></section>`;
+  if (q.canh_bao) h += `<div class="banner">${esc(q.canh_bao)}</div>`;
+  // ----- kiểm tra Spot -----
+  const top = (sp.vi_the || []).slice().sort((a, b) => b.ty_trong_pct - a.ty_trong_pct)[0];
+  const topLim = top ? (top.coin === "BTC" ? sp.ty_trong_toi_da_pct : sp.ty_trong_alt_toi_da_pct) : null;
+  h += `<section class="card room sp"><div class="row"><b>Kiểm tra sổ Spot quỹ</b><span class="chip ${sp.ngung_mua ? "bad" : "ok"}">${sp.ngung_mua ? "Ngừng mua" : "Spot A AI duyệt + họp tay"}</span></div>
+    <div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Giá trị</div><div class="v">${num(sp.von ?? n.spot.gia_tri)}</div></div>
+    <div class="tile"><div class="k">Lãi</div><div class="v ${cls(n.spot.lai)}">${sign(n.spot.lai)}</div></div>
+    <div class="tile"><div class="k">Tiền mặt</div><div class="v">${num(sp.tien_mat ?? n.spot.tien_mat, 0)}</div></div></div>
+    <div style="margin-top:10px">
+    ${check("Sụt so với đỉnh", sp.sut_giam_pct, -(sp.sut_dung_pct || 30), `${num(sp.sut_giam_pct || 0, 1)}% / dừng mua ${num(sp.sut_dung_pct || 30, 0)}%`)}
+    ${top ? check(`Tỷ trọng lớn nhất (${esc(top.coin)})`, top.ty_trong_pct, topLim, `${num(top.ty_trong_pct, 1)}% / ${num(topLim, 0)}%`) : flag("ok", "Tỷ trọng coin", "chưa giữ coin")}
+    ${flag("ok", "Mỗi lần mua", `${num(sp.moi_lan_pct || 20, 0)}% sổ (Risk tính)`)}
+    ${flag(Object.keys(sp.vung || {}).length ? "warn" : "ok", "Vùng mua đang thấy", Object.keys(sp.vung || {}).length ? esc(Object.keys(sp.vung).join(", ")) : "chưa có")}
+    ${flag(sp.cua_btc_mo ? "ok" : "warn", "BTC so với SMA200 (tham khảo)", sp.cua_btc_mo ? "trên" : "dưới")}</div>
+    ${(sp.vi_the || []).map((p) => `<div class="zone"><span><b>${esc(p.coin)}</b> · ${num(p.ty_trong_pct, 1)}% · giá vốn ${px(p.gia_von)}</span><b class="${cls(p.lai_pct)}">${sign(p.lai_pct)}%</b></div>`).join("")}
+    <button class="btn ghost" style="width:100%;margin-top:10px" data-goto="lenh:spot">Xem vị thế và lệnh Spot</button></section>`;
+  const sc = d.spot_code, A = d.spot_a, ac = A && A.code;
+  if (A) h += `<section class="card room sp"><div class="row"><b>Spot A · Phần 1 code tự mua</b><span class="chip">Ngoài quỹ · ví ảo ${ac ? num(ac.von, 0) : "1.000"} USD</span></div>
+    <div class="sub" style="margin-top:6px">${DEN_ICON[A.den] || "⚪"} ${esc(A.den_ten || "Chưa chấm điểm")}${A.che_do !== "chay" ? " · đang chạy thử, chưa mua bán" : ""}</div>
+    ${ac ? `<div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Giá trị</div><div class="v">${num(ac.gia_tri)}</div></div>
+    <div class="tile"><div class="k">Lãi</div><div class="v ${cls(ac.lai_pct)}">${sign(ac.lai_pct)}%</div></div>
+    <div class="tile"><div class="k">Sụt so với đỉnh</div><div class="v">${num(Math.abs(ac.sut_giam_pct || 0), 1)}%</div></div></div>` : ""}
+    <div style="margin-top:8px">${flag("ok", "Coin Điểm A đang giữ", `code ${ac ? ac.vi_the.length : 0} · AI ${A.ai.vi_the.length} / ${A.nguong.toi_da} mỗi phần`)}</div>
+    <button class="btn ghost" style="width:100%;margin-top:10px" data-goto="lenh:spot">Xem Spot A</button></section>`;
+  if (sc && !sc.da_tat) h += `<section class="card room sp"><div class="row"><b>Bàn Spot code (tự mua)</b><span class="chip">Ngoài quỹ · ví ảo</span></div>
+    <div class="sub" style="margin-top:6px">${esc(sc.luat)}</div>
+    <div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Giá trị</div><div class="v">${num(sc.gia_tri)}</div></div>
+    <div class="tile"><div class="k">Lãi</div><div class="v ${cls(sc.lai)}">${sign(sc.lai_pct)}%</div></div>
+    <div class="tile"><div class="k">Sụt so với đỉnh</div><div class="v">${num(sc.sut_giam_pct, 1)}%</div></div></div>
+    ${Object.entries(sc.chi_bao || {}).map(([c, x]) => `<div class="zone"><span><b>${esc(c)}</b> ${px(x.gia_dong)} · ${x.tren_sma ? "trên" : "dưới"} SMA ${px(x.sma)} · MFI ${x.mfi_14 ?? "–"}</span><span class="chip ${x.vao ? "ok" : ""}">${x.vao ? "Đang vào" : "Đứng ngoài"}</span></div>`).join("")}</section>`;
+  if (q.chi_spot) {
+    const fw = d.futures;
+    h += `<section class="card room fu"><div class="row"><b>Futures · 2 bàn ví ảo riêng</b><span class="chip">Ngoài quỹ</span></div>
+      <div class="sub" style="margin-top:6px">Quỹ chỉ quản lý sổ Spot quỹ (Spot A AI duyệt + họp tay). Spot A code và Futures là ví ảo riêng. Futures có Bàn E (code) và Bàn AI (họp), mỗi bàn ${fw ? num(fw.ban.E.von, 0) : "1.000"} USD ảo, rủi ro cố định ${fw ? num(fw.rui_ro_moi_lenh, 0) : "20"} USD/lệnh, không tính vào NAV.</div>
+      ${fw ? `<div class="grid2" style="margin-top:10px">${["E", "F"].map((g) => { const b = fw.ban[g]; return `<div class="tile"><div class="k">${esc(b.ten)}</div><div class="v ${cls(b.so_du - b.von)}">${num(b.so_du)}</div><div class="k">đã đóng ${sign(b.lai_da_dong)} · ${b.dang_mo} mở</div></div>`; }).join("")}</div>` : ""}
+      <button class="btn ghost" style="width:100%;margin-top:10px" data-goto="so:futures">So sánh Bàn E và Bàn AI</button></section>`;
+  } else {
+  // ----- kiểm tra Futures -----
+  h += `<section class="card room fu"><div class="row"><b>Kiểm tra Futures</b><span class="chip ${q.he_so_rui_ro === 0 ? "bad" : q.he_so_rui_ro < 1 ? "warn" : "ok"}">${q.he_so_rui_ro === 0 ? "Dừng lệnh mới" : q.he_so_rui_ro < 1 ? "Rủi ro × " + q.he_so_rui_ro : "Bình thường"}</span></div>
+    <div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Vốn</div><div class="v">${num(fu.von)}</div></div>
+    <div class="tile"><div class="k">Lãi (sau phí)</div><div class="v ${cls(fu.lai)}">${sign(fu.lai)}</div></div>
+    <div class="tile"><div class="k">Rủi ro / lệnh</div><div class="v">${num(q.rui_ro_moi_lenh)}</div></div></div>
+    <div style="margin-top:10px">
+    ${check("Rủi ro đang mở", n.rui_ro_dang_mo_pct, g.rui_ro_mo_toi_da_pct_nav, `${num(n.rui_ro_dang_mo)} · ${num(n.rui_ro_dang_mo_pct || 0)}% / ${num(g.rui_ro_mo_toi_da_pct_nav, 1)}% NAV`)}
+    ${check("Đòn bẩy", fu.don_bay || 0, g.don_bay_toi_da, `${num(fu.don_bay || 0, 2)}× / ${num(g.don_bay_toi_da, 0)}×`)}
+    ${check("Quỹ sụt (giảm rủi ro · dừng)", n.sut_giam_pct, -g.sut_giam_mot_nua_pct, `${num(n.sut_giam_pct)}% / −${num(g.sut_giam_mot_nua_pct,0)}% · −${num(g.sut_dung_pct,0)}%`)}
+    ${desks.map(([k, x]) => check(`Bàn ${esc(k)} sụt`, x.sut_giam_r, x.sut_toi_da_r ? -x.sut_toi_da_r : null, `${num(x.sut_giam_r, 1)}R${x.sut_toi_da_r ? " / " + num(x.sut_toi_da_r, 0) + "R" : ""}`)).join("")}
+    ${flag("ok", "Phí sàn + funding đã trả", num(n.phi_da_tra))}</div>
+    ${desks.map(([k, x]) => `<div class="desk"><div class="row"><div><b>${esc(x.ten)}</b><div class="sub">${num(x.ty_le,0)}% · ${num(x.von)} USD · ${x.so_lenh} lệnh · thắng ${x.thang}/thua ${x.thua} · <span class="${cls(x.tong_r)}">${sign(x.tong_r)}R</span>${x.sharpe !== null ? " · Sharpe " + num(x.sharpe) : ""}</div></div>
+      <span class="chip ${x.trang_thai === "nghi" ? "bad" : "ok"}">${esc(x.trang_thai_ten)}</span></div>
+      <div class="grid2" style="margin-top:8px">${x.trang_thai === "nghi" ? `<button class="btn ghost" data-send="/phanbo ${esc(k)} bat" ${dis}>Bật lại</button>` : `<button class="btn red" data-send="/phanbo ${esc(k)} nghi" ${dis}>Cho nghỉ</button>`}<button class="btn ghost" data-filter-desk="${esc(k)}">Xem lệnh</button></div></div>`).join("")}</section>`;
+  }
+  // ----- toàn quỹ -----
+  h += `<section class="card"><div class="label">Toàn quỹ · Risk có quyền chặn mọi lệnh${q.chi_spot ? " (Phòng Spot)" : ""}</div>
+    ${check("Phơi nhiễm ròng (coin + Long − Short)", n.phoi_nhiem_rong_pct, g.phoi_nhiem_rong_toi_da_pct_nav, `${num(n.phoi_nhiem_rong, 0)} · ${num(n.phoi_nhiem_rong_pct || 0, 0)}% / ${num(g.phoi_nhiem_rong_toi_da_pct_nav, 0)}% NAV`)}
+    ${flag("ok", "Khối lượng tối thiểu sàn", num(g.khoi_luong_toi_thieu_usd, 0) + " USD")}</section>`;
+  if (q.de_xuat_cio) h += `<section class="card" style="border-color:#4a3216"><div class="label">Đề xuất của CIO · chờ bạn duyệt</div><pre>${esc(q.de_xuat_cio)}</pre>
+    <div class="grid2" style="margin-top:10px"><button class="btn" data-send="/phanbo duyet" ${dis}>Duyệt</button><button class="btn red" data-send="/phanbo bo" ${dis}>Bỏ</button></div></section>`;
+  h += `<section class="card"><div class="label">Rót / rút vốn ảo · ${q.chi_spot ? "vào / ra Phòng Spot" : "chia theo tỷ lệ Spot / Futures"}</div>
+    <div class="row" style="gap:8px"><label for="flowInp" class="sr-only">Số tiền</label><input id="flowInp" class="inp" inputmode="decimal" placeholder="Số tiền USD, ví dụ 500">
+    <button class="btn ghost" id="rotBtn" ${dis}>Rót</button><button class="btn red" id="rutBtn" ${dis}>Rút</button></div>
+    ${q.dong_tien.map((f) => `<div class="zone"><span>${esc(f.luc)} · ${esc(f.loai)}${f.ghi_chu ? " · " + esc(f.ghi_chu) : ""}</span><b>${num(f.usd)} @ ${num(f.gia_don_vi,4)}</b></div>`).join("")}</section>`;
+  h += `<details class="card"><summary class="row"><div class="label" style="margin:0">Nhật ký kiểm soát (Risk, Compliance)</div><span class="sub">${q.kiem_soat.filter((c) => c.chan).length} lần chặn</span></summary>${q.kiem_soat.length ? q.kiem_soat.slice(0, 15).map((c) =>
+    `<div class="zone"><span><b class="${c.chan ? "bad" : "ok"}">${c.chan ? "CHẶN" : "Cho qua"}</b> · ${esc(c.bo_phan)} · ${esc(c.ban)} ${esc(c.huong || "")}${c.ly_do.length ? `<br><span class="sub">${esc(c.ly_do.join("; "))}</span>` : ""}</span><span class="sub" style="white-space:nowrap">${esc(c.luc)}</span></div>`).join("")
+    : `<div class="empty">Chưa có lượt kiểm soát</div>`}</details>`;
+  return h;
+}
+
+const usd = (x) => x === null || x === undefined ? "–" : Math.abs(x) >= 1e9 ? num(x / 1e9, 1) + " tỷ" : Math.abs(x) >= 1e6 ? num(x / 1e6, 1) + " tr" : Math.abs(x) >= 1e3 ? num(x / 1e3, 0) + "k" : num(x, 0);
+const px = (x) => x === null || x === undefined ? "–" : x >= 100 ? num(x, 2) : x >= 1 ? num(x, 4) : Number(x).toPrecision(5);
+function zonesHtml(c) {
+  if (!c.vung.length) return `<div class="empty">Không thấy tường lệnh nổi bật trong ±5%</div>`;
+  return c.vung.map((z) => `<div class="zone"><span><b class="${z.phia === "mua" ? "ok" : "bad"}">${z.phia === "mua" ? "▼ Tường mua" : "▲ Tường bán"}</b> ${px(z.tu)} – ${px(z.den)} <span class="sub">(${z.cach_gia_pct > 0 ? "+" : ""}${num(z.cach_gia_pct)}%)</span>
+    <br><span class="sub">${usd(z.usd)} USD · ${z.san.length} sàn (${esc(z.san.join(", "))}) · thấy ${z.lan_thay} lần${z.trung_eq ? " · trùng EQH/EQL" : ""}${z.trung_thanh_ly ? " · trùng thanh lý" : ""}</span></span><span class="score">${z.diem}/5</span></div>`).join("");
+}
+function spotZones(coin) {
+  const zs = ((DATA.quy || {}).spot || {}).vung || {};
+  return zs[coin] || [];
+}
+function coinCard(c, open) {
+  const spotMode = MODE === "spot", zs = spotMode ? spotZones(c.coin) : [];
+  return `<details class="card" ${open ? "open" : ""}><summary><div class="row"><b>${esc(c.coin)}</b><span>${px(c.gia)}</span></div>
+    <div class="sub" style="margin-top:4px">${spotMode ? `Spot ±1% ${usd(c.spot_1)} · lệch ${c.lech === null ? "–" : (c.lech > 0 ? "+" : "") + Math.round(c.lech * 100) + "%"}${zs.length ? ` · canh ${zs.length} vùng mua` : ""}`
+      : `Futures ±1% ${usd(c.perp_1)}${c.funding !== null ? ` · funding ${c.funding > 0 ? "+" : ""}${num(c.funding,4)}%` : ""} · OI ${usd(c.oi)}`} · ${esc(c.luc)}</div></summary>
+    <div class="grid3" style="margin-top:10px">${spotMode
+      ? `<div class="tile"><div class="k">Spot ±1%</div><div class="v">${usd(c.spot_1)}</div></div><div class="tile"><div class="k">±2% (gộp)</div><div class="v">${usd(c.sau_2)}</div></div><div class="tile"><div class="k">Spread</div><div class="v">${num(c.spread)} bps</div></div>`
+      : `<div class="tile"><div class="k">Futures ±1%</div><div class="v">${usd(c.perp_1)}</div></div><div class="tile"><div class="k">Funding 8h</div><div class="v">${c.funding === null ? "–" : num(c.funding, 4) + "%"}</div></div><div class="tile"><div class="k">OI</div><div class="v">${usd(c.oi)}</div></div>`}</div>
+    ${spotMode ? (zs.length ? `<div class="label" style="margin-top:10px">Vùng mua Phòng Spot đang canh</div>${zs.map((z) => `<div class="zone"><span>${px(z.tu)} – ${px(z.den)}</span><span class="sub">${z.so_ob ? z.so_ob + " OB" : (z.diem || 1) >= 2 ? "hội tụ " + z.diem + " nhóm" : "OB đứng riêng"} · ${z.trang_thai === "TOI_GAN" ? "trên " + num(z.cach_gia_pct, 1) + "%" : "trong vùng"}</span></div>`).join("")}` : "")
+      : (c.thanh_ly ? `<div class="sub" style="margin-top:8px">Thanh lý 24h (OKX): Long ${usd(c.thanh_ly.long_usd)} · Short ${usd(c.thanh_ly.short_usd)}</div>` : "")}
+    ${!spotMode && c.premium !== null && c.premium !== undefined ? `<div class="sub">Coinbase so với Binance ${c.premium > 0 ? "+" : ""}${num(c.premium,1)} bps</div>` : ""}
+    <div class="label" style="margin-top:10px">Vùng thanh khoản</div>${zonesHtml(c)}<div class="sub" style="margin-top:6px">Nguồn: ${esc(c.san.join(", "))}</div></details>`;
+}
+function tkList(d) {
+  const q = TKQ.trim().toUpperCase();
+  let xs = d.thanh_khoan.coin.filter((c) => !q || c.coin.includes(q));
+  const watch = new Set(Object.keys(((d.quy || {}).spot || {}).vung || {}).concat((((d.quy || {}).spot || {}).vi_the || []).map((p) => p.coin)));
+  const key = {hang: (c) => c.hang || 1e9, canh: (c) => (watch.has(c.coin) ? 0 : 1e6) + (c.hang || 1e5), mong: (c) => (MODE === "spot" ? c.spot_1 : c.perp_1) || 0,
+               mua: (c) => -(c.lech || 0), ban: (c) => c.lech || 0, fund: (c) => -Math.abs(c.funding || 0)}[TKSORT] || ((c) => c.hang || 1e9);
+  xs = xs.slice().sort((a, b) => key(a) - key(b)).slice(0, 40);
+  return xs.length ? xs.map((c) => coinCard(c, q && xs.length === 1)).join("") : `<div class="card empty">Không có coin "${esc(q)}"</div>`;
+}
+function viewTk(d) {
+  const t = d.thanh_khoan;
+  let h = modeSwitch();
+  if (!t) return h + `<div class="card empty">Chưa có lần quét thanh khoản nào (chạy mỗi giờ trên GitHub)</div>`;
+  const sorts = MODE === "spot" ? [["canh","Đang canh"],["hang","Vốn hóa"],["mong","Mỏng nhất"],["mua","Bên mua dày"],["ban","Bên bán dày"]]
+                                : [["hang","Vốn hóa"],["fund","Funding lệch"],["mong","Mỏng nhất"],["mua","Bên mua dày"],["ban","Bên bán dày"]];
+  if (!sorts.some(([k]) => k === TKSORT)) TKSORT = sorts[0][0];
+  const btc = t.coin.find((c) => c.coin === "BTC");
+  h += `<section class="card"><div class="label">Analyst Thanh khoản · ${MODE === "spot" ? "sổ lệnh Spot cho Phòng Spot" : "funding, OI, sổ lệnh Futures"}</div>
+    <div class="sub">Quét ${esc(t.luc)} · ${t.so_coin} coin trừ meme · lần này ${t.quet_lan_nay} coin trong ${num(t.giay,0)} giây</div>
+    <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${Object.entries(t.san).map(([k, v]) => `<span class="chip ${v.startsWith("ok") ? "ok" : "bad"}" title="${esc(v)}">${esc(k)}${v.startsWith("ok") ? "" : " · " + (v.startsWith("bị chặn") ? "bị chặn" : "lỗi")}</span>`).join("")}</div>
+    <div class="sub" style="margin-top:8px">Tường lệnh có thể bị rút (lệnh giả). Chỉ là thông tin tham khảo, Risk dùng độ sâu ±1% để giới hạn khối lượng.</div></section>`;
+  if (btc) h += coinCard(btc, true);
+  h += `<div class="filters" role="group" aria-label="Sắp xếp">${sorts.map(([k, l]) => `<button data-tksort="${k}" class="${TKSORT === k ? "on" : ""}">${l}</button>`).join("")}</div>
+    <label for="tkSearch" class="sr-only">Tìm coin</label><input id="tkSearch" class="inp" placeholder="Tìm coin, ví dụ ETH" value="${esc(TKQ)}" autocomplete="off">
+    <div id="tkList" style="margin-top:4px">${tkList(d)}</div>`;
+  return h;
+}
+
+function viewHop(d) {
+  let h = modeSwitch();
+  if (MODE === "spot") {
+    const sp = (d.quy || {}).spot || {}, log = sp.nhat_ky || [], dis = !TOKEN ? "disabled" : "";
+    h += `<details class="card sub"><summary class="row"><span>Bàn Spot AI chỉ họp khi anh bấm <b>Họp</b>. Vùng dưới đây chỉ để tham khảo.</span><span class="chip">Cách tìm vùng</span></summary>
+      <div style="margin-top:10px;line-height:1.55">Mỗi ngày Radar Spot tìm vùng hỗ trợ từ 7 nhóm nguồn: OB, FVG, vùng khối lượng lớn (POC), hỗ trợ ngang, Fib 0,5–0,618, SMA200, tường mua sổ lệnh.<br>
+      Báo vùng mua khi giá <b>trong vùng</b> hoặc <b>ở trên vùng ≤ 3%</b>, với vùng có ≥ 2 nhóm chồng nhau hoặc OB ngày / tuần.<br>
+      Backtest: bắt 67% đáy lớn, nhưng vùng không làm lãi tốt hơn rõ rệt — là chỗ để xem, chưa phải lý do mua. PM Spot (AI) tự quyết MUA / CHỜ / GIỮ / BÁN.</div></details>`;
+    const vz = Object.entries(sp.vung || {}), cb = Object.entries(sp.canh_bao || {}), waiting = sp.cho_hop || [];
+    if (waiting.length) h += `<div class="banner">Đang chờ họp ở lần chạy tới: ${esc(waiting.join(", "))}</div>`;
+    const near = (zs) => Math.min(...zs.map((z) => z.cach_gia_pct ?? 0));
+    vz.sort((a, b) => near(a[1]) - near(b[1]));
+    const all = spotQueue(d);
+    h += `<section class="card"><div class="row" style="margin-bottom:10px"><div class="label" style="margin:0">Vùng mua đang thấy${vz.length ? ` · ${vz.length} coin` : ""}</div>
+      ${all.length > 1 ? `<button class="btn" style="height:34px;background:#3b2a5a;color:#d9c2ff" data-send="/hopspot ${esc(all.join(" "))}" data-ask="Họp Bàn SPOT AI cho ${esc(all.join(", "))}? Khoảng 0,02–0,05 USD tiền AI mỗi coin." ${dis}>Họp tất cả</button>` : ""}</div>${vz.length ? vz.map(([c, zs]) => {
+      const dc = diemChip((sp.canh || {})[c]);
+      return `<div class="vz"><div class="row"><span><b class="coin">${esc(c)}</b>${giaSpot(sp, c)}${dc ? "<br>" + dc : ""}</span>
+      <button class="btn ghost" style="height:34px" data-send="/hopspot ${esc(c)}" data-ask="Gọi PM Spot (AI) họp ${esc(c)}? Tốn khoảng 0,02–0,05 USD tiền AI." ${dis}>Họp</button></div>
+      ${zs.map(spotZone).join("")}</div>`; }).join("") : `<div class="empty">Chưa có vùng mua · Radar Spot quét mỗi ngày sau 7:00</div>`}</section>`;
+    const th = Object.entries(sp.vung_thung || {});
+    if (th.length) h += `<section class="card" style="border-color:#5a2a2a"><div class="label">Vùng vừa bị giá đục qua · không còn là vùng mua</div>${th.map(([c, zs]) =>
+      `<div class="vz"><div class="row"><span><b class="coin">${esc(c)}</b>${giaSpot(sp, c)}</span></div>${zs.map(spotZone).join("")}</div>`).join("")}</section>`;
+    if (cb.length) h += `<section class="card"><div class="label">Cảnh báo coin đang giữ</div>${cb.map(([c, ts]) => `<div class="zone"><span><b>${esc(c)}</b> <span class="sub">${ts.map((t) => esc(SPOT_DIEM[t] || t)).join(" · ")}</span></span>
+      <button class="btn ghost" style="height:34px" data-send="/hopspot ${esc(c)}" data-ask="Gọi PM Spot (AI) họp ${esc(c)}?" ${dis}>Họp</button></div>`).join("")}</section>`;
+    return h + (log.length ? log.map((x) => `<section class="card"><div class="row"><div><b>${esc(x.coin)}</b> <span class="chip ${x.quyet_dinh === "MUA" ? "ok" : x.quyet_dinh === "BAN" ? "bad" : "warn"}">PM Spot ${({MUA: "mua", CHO: "chờ", BAN: "bán", GIU: "giữ"})[x.quyet_dinh] || esc(x.quyet_dinh)}</span></div><span class="sub">${esc(x.luc_vn || x.luc)}</span></div>
+      <div class="sub" style="margin-top:6px">${x.vung ? `Vùng ${px(x.vung[0])} – ${px(x.vung[1])} (luật cũ)` : esc(x.diem_ten || x.diem || "")} · giá ${px(x.gia)} · ${x.ai ? "AI họp" + (x.chi_phi ? " · " + num(x.chi_phi, 3) + " USD" : "") : "luật code (cũ)"}</div>
+      <div style="font-size:13px;margin-top:8px">${esc(x.ly_do)}</div>${x.rui_ro ? `<div class="sub" style="margin-top:6px">Rủi ro: ${esc(x.rui_ro)}</div>` : ""}</section>`).join("")
+      : `<div class="card empty">Chưa có cuộc họp Spot nào</div>`);
+  }
+  if (!d.cuoc_hop.length) return h + `<div class="card empty">Chưa có cuộc họp nào. Radar Bàn AI báo vùng mới thì gõ /hop để họp.</div>`;
+  return h + d.cuoc_hop.map((m, i) => `<details class="card" ${i === 0 ? "open" : ""}><summary>
+      <div class="row"><b>Họp #${esc(m.id)}</b><span class="sub">${esc(m.luc)}</span></div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${m.phuong_an.map((p) => `${pill(p.huong)} <span class="chip">Lệnh ${esc(p.hang)} · ${num(p.entry)}</span>`).join(" ")}
+      ${m.ket_luan.map((k) => `<span class="chip ${k.quyet_dinh === "Duyệt" ? "ok" : k.quyet_dinh === "Bỏ" ? "bad" : "warn"}">PM ${esc(k.quyet_dinh.toLowerCase())} ${esc(k.hang)}</span>`).join(" ")}</div>
+      <div class="sub" style="margin-top:6px">Chi phí AI ${num(m.chi_phi,3)} USD · bấm để xem biên bản</div></summary>
+      ${m.chart ? `<img class="chart" src="${m.chart}" alt="Chart BTCUSDT 1H của cuộc họp ${esc(m.id)}">` : ""}
+      <pre>${esc(m.bien_ban)}</pre></details>`).join("");
+}
+
+const SPOT_DIEM = {VUA_LEN_SMA200: "vừa lên trên SMA200", QL1: "QL1 · vùng cao biên độ 30 và 90 ngày", HOI_FIB: "hồi Fib 0,5–0,618",
+  THUNG_SMA200: "2 ngày đóng dưới SMA200", TRUOT_25: "giảm 25% từ đỉnh", OB_GIAM: "chạm OB giảm ngày / tuần", CHU_HOP: "chủ gọi họp",
+  MOMENTUM_SPIKE: "Momentum Spike", VUNG_OB: "vào OB tăng ngày / tuần", VUNG_MUA: "trong / gần vùng mua"};
+function giaSpot(sp, c) {              // giá mới nhất (cập nhật mỗi giờ), không có thì giá đóng ngày
+  const x = (sp.canh || {})[c] || {}, g = x.gia ?? x.gia_dong;
+  if (!g) return "";
+  const t = x.gia && x.gia_luc ? new Date(x.gia_luc) : null;
+  const lt = t && !isNaN(t) ? t.toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit"}) : "đóng ngày";
+  return `<span class="gia">giá ${px(g)} · ${esc(lt)}</span>`;
+}
+const NHAN_CLS = {DAT_MANH: "dm-top", DAT: "dm-ok", GOM_DAY: "dm-gom", CHO_BTC: "dm-wait", DUOI_SMA200: "dm-bad"};
+const NHAN_RANK = {DAT_MANH: 0, DAT: 1, GOM_DAY: 2, CHO_BTC: 3, CHUA_DAT: 4, THIEU: 5, DUOI_SMA200: 6};
+function diemChip(x) {                 // Điểm B + nhãn (backtest vòng 9 / 10); chưa có thì trống
+  const g = (x || {}).diem;
+  if (!g || !g.nhan) return "";
+  const n = g.diem === null || g.diem === undefined || !g.tren_sma200 ? "" : g.diem + " điểm · ";   // dưới SMA200 điểm không có tác dụng
+  return `<span class="chip ${NHAN_CLS[g.nhan] || ""}">${n}${esc(g.nhan_ten || g.nhan)}</span>`;
+}
+function diemDetail(g) {               // chi tiết 9 chỉ số + gợi ý gom đáy
+  if (!g) return `<div class="sub" style="margin-top:8px">Chưa có Điểm B · tính mỗi ngày sau khi nến ngày đóng</div>`;
+  const rows = (g.chi_tiet || []).map((r) => `<div class="dmr"><div class="row"><span>${esc(r.ten)}</span><b>${esc(r.hien_thi)}</b></div>
+    <div class="row" style="margin-top:4px"><span class="dbar"><i style="width:${r.diem ?? 0}%"></i></span><span class="sub" style="white-space:nowrap">${r.diem ?? "–"} điểm · tốt ${esc(r.nen)}</span></div></div>`).join("");
+  const ex = [g.cach_dinh_1_nam_pct === null || g.cach_dinh_1_nam_pct === undefined ? "" : "cách đỉnh 1 năm " + sign(g.cach_dinh_1_nam_pct, 1) + "%",
+    g.band_price === null || g.band_price === undefined ? "" : "Band Price " + num(g.band_price, 0) + "/100"].filter(Boolean).join(" · ");
+  const gd = g.gom_day;
+  const gom = gd ? `<div class="gom"><b>🔵 Gom đáy – rủi ro cao</b><br>Giá dưới SMA200 nhưng đang ở vùng mua. Nếu mua: mỗi phần ≤ ${num(gd.moi_phan_pct, 0)}% sổ, tối đa ${num(gd.toi_da_phan, 0)} phần, phần sau rẻ hơn ≥ ${num(gd.re_hon_pct, 0)}%; chốt khi lãi +${num(gd.chot_lai_pct, 0)}% hoặc khi giá lên lại SMA200 rồi thủng.
+    <br><span class="sub">Backtest vòng 10: 2025 → nay chỉ 34% lần mua có lãi sau 180 ngày; sau khi mua giá thường rơi thêm 20–27%.${ex ? " Hiện tại: " + esc(ex) + "." : ""}</span></div>`
+    : (!g.tren_sma200 && ex ? `<div class="sub" style="margin-top:6px">${esc(ex)}</div>` : "");
+  const cho = g.nhan === "CHO_BTC" ? `<div class="gom" style="background:var(--amberbg);border-color:#4a3216"><b class="warn">⏳ Chờ BTC lên SMA200</b><br>Coin mạnh hơn thị trường nhưng BTC đang dưới SMA200 nên chưa tính là đạt.
+    <br><span class="sub">Backtest: altcoin điểm cao lúc BTC dưới SMA200, 2025 → nay chỉ 31–44% lần lãi sau 30 ngày, giá thường sụt thêm 16–22% (2023–24: 77% lần lãi). Khi BTC lên lại SMA200 mà coin vẫn giữ điểm cao thì mới thành Đạt.</span></div>` : "";
+  return `<div class="sub" style="margin-top:8px">Điểm B ${g.diem ?? "–"}/100 từ ${g.so_chi_so}/${g.tong_chi_so} chỉ số · ${g.tren_sma200 ? "giá trên SMA200" : "giá dưới SMA200: điểm không có tác dụng"}</div>
+    ${gom}${cho}<div style="margin-top:6px">${rows}</div>`;
+}
+function spotQueue(d) {                // coin Spot đang có vùng mua, gần giá nhất trước, tối đa 5 (giới hạn /hopspot)
+  const vz = Object.entries((((d || {}).quy || {}).spot || {}).vung || {});
+  const near = (zs) => Math.min(...zs.map((z) => z.cach_gia_pct ?? 0));
+  return vz.sort((a, b) => near(a[1]) - near(b[1])).slice(0, 5).map(([c]) => c);
+}
+function srcChip(n) {                 // tên nguồn dài → nhãn ngắn + nhóm màu
+  let m;
+  if ((m = n.match(/^Fib .*sóng tăng (.+)$/))) return ["Fib " + m[1], "fib"];
+  if ((m = n.match(/^OB tăng (\S+)/))) return ["OB " + m[1], "ob"];
+  if ((m = n.match(/^FVG tăng (\S+)/))) return ["FVG " + m[1], "fvg"];
+  if ((m = n.match(/chạm (\d+) lần/))) return ["Hỗ trợ ngang ×" + m[1], "ht"];
+  if (n.startsWith("POC")) return [n, "kl"];
+  if (n.startsWith("SMA200")) return [n, "ma"];
+  if (n.startsWith("tường mua")) return ["Tường mua " + n.slice(10), "tm"];
+  return [n, ""];
+}
+function spotZone(z) {
+  const src = z.nguon ? z.nguon : [z.khung === "1w" ? "OB tăng tuần" : "OB tăng ngày"];   // dạng cũ (trước vòng 8)
+  const chips = [...new Map(src.map(srcChip).map((x) => [x[0], x])).values()];
+  const tt = z.nguon ? z.trang_thai : "TRONG_VUNG";
+  const st = tt === "THUNG" ? ["out", "Thủng vùng " + num(Math.abs(z.cach_gia_pct || 0), 1) + "%"]
+    : tt === "TRONG_VUNG" ? ["in", "Giá trong vùng"] : ["near", "Trên vùng " + num(z.cach_gia_pct, 1) + "%"];
+  const d = z.diem || 1;
+  return `<div class="vzi"><div class="row"><span class="rng">${px(z.tu)} – ${px(z.den)}</span>
+    <span class="st ${st[0]}">${st[1]}</span></div>
+    <div class="str">${d >= 2 ? `<span class="dots" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<i class="${i < d ? "on" : ""}"></i>`).join("")}</span><span>Hội tụ ${d}/7 nhóm nguồn</span>` : `<span>OB đứng riêng (1 nguồn)</span>`}</div>
+    <div class="chips">${chips.map(([t, k]) => `<span class="chip ${k}">${esc(t)}</span>`).join("")}</div></div>`;
+}
+// ---------- Phòng Spot theo Điểm A (qbk/spot_a.py): Phần 1 code tự mua · Phần 2 AI duyệt ----------
+let SPOTA = store.get("qbk_spota") === "ai" ? "ai" : "code";
+const DEN_ICON = {XANH: "🟢", VANG: "🟡", DO: "🔴", THIEU: "⚪"};
+function aBar(x, mua) { const v = x === null || x === undefined ? 0 : Math.max(0, Math.min(100, x)); return `<div class="abar" role="img" aria-label="Điểm A ${num(x, 1)} trên 100"><i class="${v >= mua ? "hi" : ""}" style="width:${v}%"></i></div>`; }
+function aLines(rows) {                // giá trị sổ Code / AI / giữ BTC theo ngày, quy về % so với ngày đầu
+  const S = [[1, "Code tự mua", "#b58cf0"], [2, "AI duyệt (sổ quỹ)", "#7ab4ff"], [3, "Giữ BTC", "#f5c27a"]];
+  if (!rows || rows.length < 2) return `<div class="empty">Đường so sánh hiện khi có từ 2 ngày dữ liệu</div>`;
+  const ser = S.map(([k, n, c]) => { const b = rows.find((r) => r[k])?.[k]; return [n, c, rows.map((r) => (r[k] && b ? (r[k] / b - 1) * 100 : null))]; });
+  const all = ser.flatMap((x) => x[2]).filter((v) => v !== null), lo = Math.min(0, ...all), hi = Math.max(0, ...all), span = (hi - lo) || 1;
+  const X = (i) => (i / (rows.length - 1) * 300).toFixed(1), Y = (v) => (64 - (v - lo) / span * 58).toFixed(1);
+  const paths = ser.map(([n, c, v]) => { const pts = v.map((y, i) => y === null ? null : `${X(i)},${Y(y)}`).filter(Boolean).join(" ");
+    return pts ? `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""; }).join("");
+  const last = ser.map(([n, c, v]) => { const y = [...v].reverse().find((t) => t !== null); return `<span><i style="background:${c}"></i>${esc(n)} ${y === undefined ? "–" : sign(y, 1) + "%"}</span>`; }).join("");
+  return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="So sánh giá trị sổ Code, AI và giữ BTC theo ngày">
+    <line x1="0" y1="${Y(0)}" x2="300" y2="${Y(0)}" stroke="#262b35" stroke-width="1"/>${paths}</svg>
+    <div class="lg">${last}</div><div class="row sub"><span>${esc(rows[0][0])}</span><span>${esc(rows[rows.length - 1][0])}</span></div>`;
+}
+function aSpark(h) {                   // Điểm A theo ngày (60 ngày), vạch ngưỡng mua 60 / bán 50
+  if (!h || h.length < 2) return "";
+  const X = (i) => (i / (h.length - 1) * 300).toFixed(1), Y = (v) => (62 - v / 100 * 56).toFixed(1);
+  return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="Điểm A theo ngày, từ ${num(h[0][1], 0)} tới ${num(h[h.length - 1][1], 0)}">
+    <line x1="0" y1="${Y(60)}" x2="300" y2="${Y(60)}" stroke="#1f5c37" stroke-dasharray="4 3" stroke-width="1"/><line x1="0" y1="${Y(50)}" x2="300" y2="${Y(50)}" stroke="#5a2a2a" stroke-dasharray="4 3" stroke-width="1"/>
+    <polyline points="${h.map((r, i) => `${X(i)},${Y(r[1])}`).join(" ")}" fill="none" stroke="#b58cf0" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <div class="row sub"><span>${esc(h[0][0])}</span><span>vạch xanh: mua 60 · vạch đỏ: bán 50</span><span>${esc(h[h.length - 1][0])}</span></div>`;
+}
+function aDetail(r, safety) {
+  if (!r) return "";
+  const groups = r.nhom.map((g) => `<div class="dmr"><div class="row"><span>${esc(g.ten)}</span><b>${g.diem === null || g.diem === undefined ? "chưa có" : num(g.diem, 0)}</b></div>${aBar(g.diem, 101)}</div>`).join("");
+  const rows = r.chi_so.map((i) => `<div class="row" style="padding:4px 0;font-size:13px"><span>${esc(i.ten)} <span class="sub">· ${esc(i.nhom)} · tốt khi ${esc(i.tot)}</span></span><b style="white-space:nowrap">${esc(i.hien_thi)}${i.hang === null || i.hang === undefined ? "" : ` <span class="sub">· hạng ${num(i.hang, 0)}</span>`}</b></div>`).join("");
+  const sf = safety ? `<div class="gom"><b>Kiểm tra an toàn (Phần 2)</b><br>Vốn hóa / FDV: ${safety.von_hoa_tren_fdv === null || safety.von_hoa_tren_fdv === undefined ? "không có số" : num(safety.von_hoa_tren_fdv, 2)} <span class="sub">(< 0,3 thì bỏ)</span><br>Unlock 6 tháng: ${esc(safety.unlock_6_thang)} · Top 10 ví: ${esc(safety.top10_vi)}<br><span class="sub">${esc(safety.nguon || "")}</span></div>` : "";
+  return `<div style="margin-top:8px">${groups}</div>${aSpark(r.bieu_do)}<div style="margin-top:8px">${rows}</div>${sf}
+    <div class="sub" style="margin-top:6px">Mỗi chỉ số xếp hạng % trong rổ top 100 hôm nay; 3 nhóm nặng như nhau, cần ≥ 2 nhóm mới có điểm.</div>`;
+}
+function aRef(d, c) {                 // tham khảo: giá · vùng mua gần nhất · Điểm B (KHÔNG phải điều kiện mua)
+  const sp = (d.quy || {}).spot || {}, x = (sp.canh || {})[c] || {}, zs = (sp.vung || {})[c] || [], b = x.diem;
+  const z = zs.length ? zs.reduce((a, q) => ((q.cach_gia_pct ?? 0) < (a.cach_gia_pct ?? 0) ? q : a)) : null;
+  const bits = [x.gia || x.gia_dong ? "giá " + px(x.gia ?? x.gia_dong) : "",
+    z ? `vùng mua ${px(z.tu)}–${px(z.den)}` : (Object.keys(sp.canh || {}).includes(c) ? "chưa có vùng mua" : ""),
+    b && b.diem !== null && b.diem !== undefined ? `Điểm B ${b.diem}${b.diem >= 65 ? " · <span class='warn'>nóng</span>" : ""}` : ""].filter(Boolean);
+  return bits.length ? `<div class="sub" style="margin-top:6px">${bits.join(" · ")} <span class="sub">(chỉ tham khảo, không phải điều kiện mua)</span></div>` : "";
+}
+function spotA(d) {
+  const a = d.spot_a;
+  if (!a) return `<div class="card empty">Phòng Spot theo Điểm A chưa bật</div>`;
+  const ai = SPOTA === "ai", mua = a.nguong.mua, ban = a.nguong.ban, dis = !TOKEN ? "disabled" : "";
+  let h = `<div class="seg2" role="group" aria-label="Chọn phần Spot">${[["code", "Code tự mua"], ["ai", "AI duyệt"]].map(([k, t]) => `<button data-spota="${k}" class="${SPOTA === k ? "on" : ""}" aria-pressed="${SPOTA === k}">${t}</button>`).join("")}</div>`;
+  h += `<div class="den ${esc(a.den || "THIEU")}">${DEN_ICON[a.den] || "⚪"} ${esc(a.den_ten || "Chưa chấm điểm")}${a.mvrv !== null && a.mvrv !== undefined ? ` · MVRV ${num(a.mvrv, 2)}` : ""}
+    <div class="sub" style="font-weight:400;margin-top:2px">${a.ngay ? `Chấm ngày ${esc(a.ngay)} · rổ ${a.so_coin_ro} coin` : "Chấm mỗi ngày sau khi nến ngày đóng (khoảng 7:15 giờ VN)"} · xanh < ${num(a.nguong.xanh, 2)} mới mua mới</div></div>`;
+  if (a.che_do !== "chay") h += `<div class="banner">🧪 Đang chạy thử: chỉ chấm điểm và báo, chưa mua bán ảo, chưa gọi AI. Soát số xong gõ <b>/spota chay</b> để bật.</div>`;
+  if (a.loi_cham) h += `<div class="banner">Lần chấm điểm gần nhất lỗi (${esc(a.loi_cham.loi)}) · bot thử lại mỗi giờ</div>`;
+  const part = ai ? a.ai : a.code;
+  const held = (part || {}).vi_the || [];
+  const pend = ai ? a.ai.cho_duyet : [], bo = ai ? a.ai.ai_bo : [];
+  const tail = ai ? `sổ quỹ ${num(a.ai.gia_tri_so, 0)} USD · tiền mặt ${num(a.ai.tien_mat, 0)}` : (a.code ? `${num(a.code.gia_tri)} / ${num(a.code.von, 0)} USD · ${sign(a.code.lai_pct)}% · ngoài quỹ` : "");
+  h += `<section class="card"><div class="row"><div class="label" style="margin:0">Đang giữ (${held.length} / ${a.nguong.toi_da})</div><span class="sub">${tail}</span></div>
+    ${held.length ? held.map((p) => `<div class="hold"><div class="row"><span><b class="coin">${esc(p.coin)}</b> <span class="sub">vốn ${px(p.gia_von)} · giá ${px(p.gia)}</span></span>
+      <span class="chip ${p.nhan === "BAN" ? "dm-bad" : "dm-ok"}">${p.nhan === "BAN" ? "Bán" : "Giữ"}</span></div>
+      <div class="row sub" style="margin-top:4px"><span>Điểm A hôm nay ${p.diem === null || p.diem === undefined ? "–" : num(p.diem, 1)} · TB 14 ngày <b class="${p.tb14 !== null && p.tb14 < ban ? "bad" : ""}">${p.tb14 === null || p.tb14 === undefined ? "–" : num(p.tb14, 1)}</b></span><b class="${cls(p.lai_pct)}">${sign(p.lai_pct)}%</b></div>
+      ${p.ly_do_ban ? `<div class="sub bad" style="margin-top:2px">${esc(p.ly_do_ban)}</div>` : ""}</div>`).join("")
+      : `<div class="empty">${a.che_do !== "chay" ? "Chưa mua (đang chạy thử)" : "Chưa giữ coin nào"}</div>`}
+    <div class="sub" style="margin-top:8px">Bán khi Điểm A trung bình 14 ngày < ${num(ban, 0)}, rơi khỏi rổ top 100 hoặc sàn gỡ coin.</div></section>`;
+  if (ai && a.ai.ban_som.length) h += `<section class="card" style="border-color:#5a2a2a"><div class="label">PM Spot đề xuất bán sớm (tin xấu)</div>${a.ai.ban_som.map((x) => `<div class="hold"><div class="row"><b class="coin">${esc(x.coin)}</b>
+      <button class="btn red" style="height:34px" data-send="/spotban ${esc(x.coin)}" data-ask="Đồng ý bán sớm ${esc(x.coin)}?" ${dis}>Bán sớm</button></div><div style="font-size:13px;margin-top:6px">${esc(x.ly_do)}</div></div>`).join("")}</section>`;
+  const status = (c) => { if (!ai) return ""; const p = pend.find((x) => x.coin === c), b = bo.find((x) => x.coin === c);
+    if ((a.ai.vi_the || []).some((x) => x.coin === c)) return `<span class="chip dm-ok">Đang giữ</span>`;
+    if (p) return p.chu === "BO" ? `<span class="chip dm-bad">Anh bỏ</span>` : `<span class="chip ${p.chu === "DUYET" ? "dm-top" : "dm-wait"}">${p.chu === "DUYET" ? "Đã duyệt · chờ mua" : "Chờ duyệt"}</span>`;
+    if (b) return `<span class="chip dm-bad">AI bỏ</span>`; return ""; };
+  const full = (r) => r.du.diem && r.du.sma && r.du.den;
+  const U = (a.ung_vien || []).slice().sort((x, y) => full(y) - full(x));   // coin đủ 3 điều kiện lên trước, giữ thứ tự điểm
+  h += `<section class="card"><div class="label">Ứng viên · Điểm A ≥ ${num(mua, 0)} (${U.length})</div>
+    ${U.length ? U.map((r) => { const ok = full(r), p = pend.find((x) => x.coin === r.coin), b = bo.find((x) => x.coin === r.coin);
+      const tick = (y, t) => `<span class="${y ? "y" : "n"}">${y ? "✓" : "✗"} ${t}</span>`;
+      return `<details class="vz"><summary><div class="row"><span><b class="coin">${esc(r.coin)}</b> <span class="gia">A ${num(r.diem, 1)} · TB 14 ngày ${r.tb14 === null || r.tb14 === undefined ? "–" : num(r.tb14, 1)}</span></span>
+        <span>${status(r.coin)} <span class="chip ${ok ? "dm-top" : ""}">${ok ? "Mua" : "Chưa đủ"}</span></span></div>${aBar(r.diem, mua)}
+        <div class="ticks">${tick(r.du.diem, "A ≥ " + num(mua, 0))}${tick(r.du.sma, "Trên SMA200")}${tick(r.du.den, "Đèn xanh")}</div>${aRef(d, r.coin)}
+        ${p ? `<div style="font-size:13px;margin-top:6px">PM Spot: ${esc(p.ly_do)}${p.rui_ro ? `<br><span class="sub">Rủi ro: ${esc(p.rui_ro)}</span>` : ""}</div>${p.chu ? "" : `<div class="grid2" style="margin-top:8px"><button class="btn" data-send="/spotduyet ${esc(r.coin)}" data-ask="Duyệt mua ${esc(r.coin)} (1/8 sổ quỹ)?" ${dis}>Duyệt</button><button class="btn red" data-send="/spotbo ${esc(r.coin)}" data-ask="Bỏ ${esc(r.coin)}?" ${dis}>Bỏ</button></div>`}` : ""}
+        ${b && !p ? `<div class="sub" style="margin-top:6px">AI bỏ: ${esc(b.ly_do)}</div>` : ""}</summary>
+        ${aDetail((a.chi_tiet || {})[r.coin] || r, (p || b || {}).kiem_tra)}</details>`; }).join("")
+      : `<div class="empty">${a.ngay ? "Hôm nay không coin nào đạt Điểm A ≥ " + num(mua, 0) : "Chưa chấm điểm"}</div>`}
+    <div class="sub" style="margin-top:8px;line-height:1.5">Mua khi đủ 3: đèn xanh + Điểm A ≥ ${num(mua, 0)} + giá đóng hôm qua trên SMA200. Điểm cao mua trước, tối đa ${a.nguong.toi_da} coin, mỗi coin 1/8 sổ.${ai ? " Phần AI: PM Spot xem vốn hóa / FDV và tin xấu, DUYỆT thì chờ anh bấm; 24 giờ không bấm thì tự bỏ." : " Phần code: tự mua, ví ảo riêng."} Backtest 2018 → nay: lãi ~ngang giữ BTC, sụt chỉ ~40%; không thắng BTC khi thị trường tăng mạnh; riêng từ 2025 kết quả yếu và nhạy với ngưỡng.</div></section>`;
+  if (ai && bo.length) h += `<details class="card"><summary class="row"><div class="label" style="margin:0">AI đã bỏ (${bo.length}) · giá 30 / 90 ngày sau</div><span class="sub">bấm để xem</span></summary>
+    ${bo.map((x) => `<div class="zone"><span><b>${esc(x.coin)}</b> ${px(x.gia)} · ${esc(x.luc_vn || x.luc)}<br><span class="sub">${esc(x.ly_do)}</span></span><span class="sub" style="text-align:right;white-space:nowrap">30 ngày ${x.lai_30_pct === undefined || x.lai_30_pct === null ? "chờ" : sign(x.lai_30_pct, 1) + "%"}<br>90 ngày ${x.lai_90_pct === undefined || x.lai_90_pct === null ? "chờ" : sign(x.lai_90_pct, 1) + "%"}</span></div>`).join("")}</details>`;
+  const L = (part || {}).lenh || [];
+  h += `<section class="card"><div class="label">Lệnh ${ai ? "AI duyệt" : "code"} đã khớp</div>${L.length ? L.map((o) => { const k = SPOT_KIND[o.loai] || [o.loai, ""];
+    return `<div class="zone"><span><b class="${k[1]}">${k[0]}</b> ${esc(o.coin)} · ${num(o.usd)} USD @ ${px(o.gia)}<br><span class="sub">${esc(o.ly_do || "")}${o.lai_pct !== undefined && o.lai_pct !== null ? ` · ${sign(o.lai_pct)}%` : ""}</span></span><span class="sub" style="white-space:nowrap">${esc(o.luc_vn || o.luc)}</span></div>`; }).join("")
+    : `<div class="empty">Chưa có lệnh</div>`}</section>`;
+  h += `<section class="card"><div class="label">So sánh 2 phần · từ ${esc(a.bat_dau || "–")}</div>${aLines(a.so_sanh)}</section>`;
+  return h;
+}
+const SPOT_KIND = {MUA: ["Mua", "ok"], BAN: ["Bán", "bad"], BAN_CHU_KY: ["Bán chu kỳ", "warn"]};
+function viewLenh(d) {
+  let h = modeSwitch();
+  if (MODE === "spot") {
+    const sp = (d.quy || {}).spot || {};
+    h += spotA(d);
+    h += `<details class="card"><summary class="row"><div class="label" style="margin:0">Sổ Spot quỹ · mọi vị thế và lệnh (gồm họp tay /hopspot)</div><span class="sub">bấm để xem</span></summary>`;
+    h += `<section class="card"><div class="label">Bàn Spot AI (họp) · vị thế · không đòn bẩy</div>${(sp.vi_the || []).length ? sp.vi_the.map((p) => `<div class="tile" style="margin-bottom:8px">
+      <div class="row"><b>${esc(p.coin)}</b><b class="${cls(p.lai_pct)}">${sign(p.lai_pct)}%</b></div>
+      <div class="grid3" style="margin-top:8px"><div><div class="k">Giá vốn</div><b>${px(p.gia_von)}</b></div><div><div class="k">Giá</div><b>${px(p.gia)}</b></div><div><div class="k">Giá trị · tỷ trọng</div><b>${num(p.gia_tri, 0)} · ${num(p.ty_trong_pct, 0)}%</b></div></div>
+      <div class="sub" style="margin-top:6px">${p.so_lan_mua} lần mua · ${num(p.so_luong, 6)} ${esc(p.coin)}${p.dung_truot ? ` · cảnh báo nếu đóng dưới ${px(p.dung_truot)} (−25% từ đỉnh ${px(p.dinh)})` : ""}</div></div>`).join("") : `<div class="empty">Chưa giữ coin nào · tiền mặt ${num(sp.tien_mat, 0)} USD · chờ anh gọi họp</div>`}</section>`;
+    h += `<section class="card"><div class="label">Bàn Spot AI · lệnh đã khớp</div>${(sp.lenh || []).length ? sp.lenh.map((o) => { const k = SPOT_KIND[o.loai] || [o.loai, ""];
+      return `<div class="zone"><span><b class="${k[1]}">${k[0]}</b> ${esc(o.coin)} · ${num(o.usd)} USD @ ${px(o.gia)}${o.diem ? `<br><span class="sub">${esc(SPOT_DIEM[o.diem] || o.diem)}${o.lai_pct !== undefined && o.lai_pct !== null ? ` · ${sign(o.lai_pct)}%` : ""}</span>` : o.so_ob ? `<br><span class="sub">vùng ${px(o.vung[0])}–${px(o.vung[1])} · ${o.so_ob} OB (luật cũ)</span>` : ""}</span><span class="sub" style="white-space:nowrap">${esc(o.luc_vn || o.luc)}</span></div>`; }).join("")
+      : `<div class="empty">Chưa có lệnh Spot</div>`}</section></details>`;
+    const sc = d.spot_code;
+    if (sc && (sc.lenh.length || sc.vi_the.length)) {
+      h += `<details class="card"><summary class="row"><div class="label" style="margin:0">Bàn Spot code cũ${sc.da_tat ? " · đã tắt 04/12/2026" : ""} · ${num(sc.gia_tri)} USD</div><span class="sub">bấm để xem</span></summary><div class="sub">${esc(sc.luat)}</div>
+        ${sc.vi_the.length ? sc.vi_the.map((p) => `<div class="zone"><span><b>${esc(p.coin)}</b> ${num(p.gia_tri, 0)} USD · ${num(p.ty_trong_pct, 0)}% · giá vốn ${px(p.gia_von)}</span><b class="${cls(p.lai_pct)}">${sign(p.lai_pct)}%</b></div>`).join("") : `<div class="empty">Đứng ngoài · tiền mặt ${num(sc.tien_mat, 0)} USD</div>`}
+        <div class="label" style="margin-top:10px">Lệnh đã khớp</div>${sc.lenh.length ? sc.lenh.map((o) => { const k = SPOT_KIND[o.loai] || [o.loai, ""];
+          return `<div class="zone"><span><b class="${k[1]}">${k[0]}</b> ${esc(o.coin)} · ${num(o.usd)} USD @ ${px(o.gia)}<br><span class="sub">${esc(o.ly_do || "")}${o.lai_pct !== undefined && o.lai_pct !== null ? ` · ${sign(o.lai_pct)}%` : ""}</span></span><span class="sub" style="white-space:nowrap">${esc(o.luc_vn || o.luc)}</span></div>`; }).join("") : `<div class="empty">Chưa có lệnh</div>`}</details>`;
+    }
+    return h;
+  }
+  const open = (o) => ["CHO_KHOP", "DANG_CHAY"].includes(o.ma_trang_thai);
+  const list = d.lenh.filter((o) => !["C", "D", "R"].includes(o.hang) && (!DESK || (DESK_GRADES[DESK] || []).includes(o.hang)) && (FILTER === "tat" || (FILTER === "td" ? o.theo_doi : !o.theo_doi && (FILTER === "mo" ? open(o) : !open(o)))));
+  h += `<div class="filters" role="group" aria-label="Lọc lệnh">${[["mo","Đang mở"],["dong","Đã đóng"],["td","Theo dõi"],["tat","Tất cả"]].map(([k, t]) =>
+    `<button data-filter="${k}" class="${FILTER === k ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  h += `<div class="filters" role="group" aria-label="Lọc theo bàn">${[["","Cả 2 bàn"],["E","Bàn E · code"],["AI","Bàn AI · họp"]].map(([k, t]) =>
+    `<button data-desk="${k}" class="${(DESK || "") === k ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  h += list.length ? list.map((o) => `<section class="card"><div class="row"><div><b>#${o.id} · ${o.theo_doi ? "Vùng" : "Lệnh"} ${esc(o.hang)}</b> ${pill(o.huong)} <span class="chip">${esc(DESK_TEN[deskOf(o.hang)])}</span>${o.so_cu ? ` <span class="chip">sổ cũ</span>` : ""}</div>
+      <span class="${o.theo_doi ? "sub" : statusClass(o.ma_trang_thai)}" style="font-weight:600;text-align:right">${esc(o.trang_thai)}</span></div>
+      <div class="grid3" style="margin-top:10px"><div class="tile"><div class="k">Entry</div><div class="v">${num(o.entry)}</div></div>
+      <div class="tile"><div class="k">SL</div><div class="v bad">${num(o.sl)}</div></div><div class="tile"><div class="k">TP</div><div class="v ok">${o.tp === null || o.tp === undefined ? "dời SL" : num(o.tp)}</div></div></div>
+      <div class="sub" style="margin-top:8px">${esc(o.luc)} · ${o.tp === null || o.tp === undefined ? "không TP" : "RR 1:" + num(o.rr)} · KL ${num(o.khoi_luong,0)} USDT · ${o.nhanh === "CODE" ? "code tự duyệt" : `PM ${esc(o.giam_doc.toLowerCase())} · Chủ: ${esc(o.duyet_tay ? "duyệt tay" : o.chu.toLowerCase())}`}${o.phi ? " · phí + funding " + num(o.phi, 3) : ""}</div>
+      ${(o.tp_muc || []).length > 1 ? `<div class="sub" style="margin-top:8px">Chốt lời: ${o.tp_muc.map((x, i) => `TP${i + 1} ${num(x.gia)} (${x.phan_tram}%)${i < o.da_chot ? " ✓" : ""}`).join(" · ")}</div>` : ""}
+      ${o.theo_doi ? `<div class="sub" style="margin-top:6px">PM để chờ: chưa đặt lệnh, không tính vào báo cáo${o.ket_qua_r !== null ? ` · nếu vào: ${sign(o.ket_qua_r)}R` : ""}</div>${o.ma_trang_thai === "CHO_KHOP" && o.chu === "Chưa trả lời" ? `<div class="grid2" style="margin-top:10px"><button class="btn" data-send="/duyet ${o.id}" data-ask="Duyệt tay lệnh #${o.id}? Lệnh qua Risk quỹ rồi thành lệnh limit thật (tính phí, NAV).">Duyệt</button><button class="btn red" data-send="/bo ${o.id}" data-ask="Bỏ lệnh #${o.id}?">Bỏ</button></div>` : ""}` : o.ket_qua_r !== null ? `<div style="margin-top:6px" class="${cls(o.ket_qua_r)}"><b>${sign(o.ket_qua_r)}R · ${sign(o.lai_lo)} USDT ảo (sau phí)</b></div>` : ""}
+      ${o.so_cu ? `<div class="sub">Lệnh của phiên quỹ trước: vẫn theo dõi, không tính vào NAV hiện tại</div>` : ""}
+      ${o.ly_do_huy ? `<div class="sub">Hủy: ${esc(o.ly_do_huy)}</div>` : ""}</section>`).join("")
+    : `<div class="card empty">Không có lệnh</div>`;
+  return h;
+}
+
+function viewSo(d) {
+  let h = modeSwitch();
+  if (MODE === "spot") {
+    const q = d.quy || {}, sp = q.spot || {}, n = q.nav || {};
+    h += `<section class="card"><div class="label">Sổ Phòng Spot · từ ${esc((n.tu_luc || "").slice(0, 10))}</div><div class="grid2">
+      <div class="tile"><div class="k">Giá trị sổ</div><div class="v">${num(sp.von ?? (n.spot || {}).gia_tri)}</div></div>
+      <div class="tile"><div class="k">Vốn quỹ chuyển vào</div><div class="v">${num(sp.von_gop ?? sp.von_dau)}</div></div>
+      <div class="tile"><div class="k">Lãi</div><div class="v ${cls((n.spot || {}).lai)}">${sign((n.spot || {}).lai)} (${sign(sp.lai_pct)}%)</div></div>
+      <div class="tile"><div class="k">Giữ BTC cùng kỳ</div><div class="v ${cls(n.giu_btc_pct)}">${n.giu_btc_pct === null || n.giu_btc_pct === undefined ? "–" : sign(n.giu_btc_pct) + "%"}</div></div>
+      <div class="tile"><div class="k">Sụt so với đỉnh</div><div class="v">${num(sp.sut_giam_pct || 0, 1)}%</div></div>
+      <div class="tile"><div class="k">Sharpe (ngày)</div><div class="v">${sp.sharpe === null || sp.sharpe === undefined ? "– (chưa đủ 5 ngày)" : num(sp.sharpe)}</div></div></div></section>`;
+    h += `<section class="card"><div class="label">Chuyển vốn quỹ ↔ Spot</div>${(sp.chuyen_von || []).map((c) => `<div class="zone"><span>${esc(c.luc_vn || c.luc)} · ${esc(c.ghi_chu || "")}</span><b class="${cls(c.usd)}">${sign(c.usd)}</b></div>`).join("") || `<div class="empty">Chưa có</div>`}</section>`;
+    const A = d.spot_a;
+    if (A) { const ac = A.code || {}, last = (A.so_sanh || []).slice(-1)[0];
+      h += `<section class="card"><div class="label">So sánh Spot A · Code tự mua vs AI duyệt vs giữ BTC</div>${aLines(A.so_sanh)}
+      <div class="grid2" style="margin-top:10px"><div class="tile"><div class="k">Code tự mua · ví riêng</div><div class="v" style="font-size:14px">${A.code ? `${num(ac.gia_tri)} / ${num(ac.von, 0)} · <span class="${cls(ac.lai_pct)}">${sign(ac.lai_pct)}%</span>` : "–"}</div><div class="k">${A.code ? `sụt ${num(Math.abs(ac.sut_giam_pct || 0), 1)}% · ${ac.lenh.length} lệnh` : "chưa chạy"}</div></div>
+      <div class="tile"><div class="k">AI duyệt · sổ Spot quỹ</div><div class="v" style="font-size:14px">${A.ai.gia_tri_so === null ? "–" : num(A.ai.gia_tri_so)}</div><div class="k">${A.ai.lenh.length} lệnh Điểm A · AI bỏ ${A.ai.ai_bo.length}</div></div></div>
+      <div class="sub" style="margin-top:6px">Phần AI tính cả sổ Spot quỹ (gồm lệnh họp tay /hopspot nếu có). ${A.che_do !== "chay" ? "Đang chạy thử nên hai đường chưa đổi." : ""}</div></section>`; }
+    const sc = d.spot_code;
+    if (sc && (sc.lenh.length || sc.vi_the.length)) h += `<section class="card"><div class="label">Bàn Spot code cũ${sc.da_tat ? " (đã tắt)" : ""} · ${num(sc.gia_tri)} / ${num(sc.von, 0)} · <span class="${cls(sc.lai_pct)}">${sign(sc.lai_pct)}%</span> · ${sc.lenh.length} lệnh</div></section>`;
+    const buys = (sp.lenh || []).filter((o) => o.loai === "MUA").length, ai = (sp.nhat_ky || []).filter((x) => x.ai).length;
+    h += `<section class="card"><div class="label">Hoạt động</div><div class="grid3"><div class="tile"><div class="k">Lần mua</div><div class="v">${buys}</div></div>
+      <div class="tile"><div class="k">Cuộc họp Spot</div><div class="v">${(sp.nhat_ky || []).length}</div></div><div class="tile"><div class="k">Lần dùng AI</div><div class="v">${ai}</div></div></div></section>`;
+    return h;
+  }
+  const s = d.bao_cao.so_lieu, cmp = d.so_sanh;
+  const cmpRow = (name, x) => `<div class="tile" style="margin-bottom:8px"><div class="k">${name}</div>
+      <div class="v" style="font-size:14px">${x.so_lenh} lệnh · khớp ${x.khop} · thắng ${x.thang} / thua ${x.thua}</div>
+      <div class="k" style="margin-top:4px">Winrate ${pct(x.winrate)} · <b class="${cls(x.tong_r)}">${sign(x.tong_r)}R</b> · đang mở ${x.dang_mo} · hủy ${x.huy}</div></div>`;
+  const cmpCard = cmp ? `<section class="card"><div class="label">So sánh cách vào lệnh Futures${cmp.tu_luc ? " · từ " + esc(cmp.tu_luc.slice(0, 10)) : ""}</div>
+      ${cmp.tu_luc ? (cmp.e ? cmpRow("Bàn E · OB 1H thuận swing, Entry mép, dời SL theo giá", cmp.e) : "") + cmpRow("Bàn AI · họp agent, PM duyệt (lệnh A/B)", cmp.agent) + cmpRow("Bàn AI · PM để chờ (chỉ theo dõi)", cmp.agent_cho)
+        : `<div class="empty">Chưa có lệnh E nào</div>`}</section>` : "";
+  const fw = d.futures;
+  const row = (name, f) => `<div class="label" style="margin-top:10px">${name}</div><div class="grid2">${["E", "F"].map((g) => `<div class="tile"><div class="v" style="font-size:14px">${f(fw.ban[g])}</div></div>`).join("")}</div>`;
+  const brCard = fw ? `<section class="card"><div class="label">So sánh Bàn E (code) và Bàn AI (họp) · từ ${esc((fw.tu_luc || "").slice(0, 10))}</div>
+      <div class="sub">Mỗi bàn một ví ảo riêng, cùng rủi ro ${num(fw.rui_ro_moi_lenh, 0)} USD/lệnh. Bàn AI: Kỹ thuật tự tìm vùng, tự đặt Entry / SL.</div>
+      <div class="grid2" style="margin-top:8px"><div class="k"><b>Bàn E · code</b></div><div class="k"><b>Bàn AI · họp</b></div></div>
+      ${row("Số dư / vốn", (b) => `<span class="${cls(b.so_du - b.von)}">${num(b.so_du)}</span> / ${num(b.von, 0)}`)}
+      ${row("Lãi đã đóng · đang chạy", (b) => `${sign(b.lai_da_dong)} · ${sign(b.lai_tam_tinh)}`)}
+      ${row("Lệnh · khớp · hủy", (b) => `${b.so_lenh} · ${b.khop} · ${b.huy}`)}
+      ${row("Thắng / thua · winrate", (b) => `${b.thang}/${b.thua} · ${pct(b.winrate)}`)}
+      ${row("Tổng R · PF", (b) => `<span class="${cls(b.tong_r)}">${sign(b.tong_r)}R</span> · ${b.pf === null || b.pf === undefined ? "–" : num(b.pf)}`)}
+      ${row("Sụt giảm lớn nhất", (b) => `${b.sut_giam_r === null || b.sut_giam_r === undefined ? "–" : num(b.sut_giam_r, 1) + "R"}`)}</section>` : "";
+  return h + brCard + (fw ? "" : cmpCard) + `<section class="card"><div class="label">Futures · tháng ${esc(d.bao_cao.thang)} (R chưa trừ phí)</div><div class="grid2">
+      <div class="tile"><div class="k">Winrate</div><div class="v">${pct(s.winrate)}</div></div>
+      <div class="tile"><div class="k">Doanh số ảo</div><div class="v ${cls(s.doanh_so_usd)}">${num(s.doanh_so_usd)} USDT</div></div>
+      <div class="tile"><div class="k">Tổng R</div><div class="v">${num(s.tong_r)}R</div></div>
+      <div class="tile"><div class="k">RR kế hoạch / thực tế</div><div class="v">1:${num(s.rr_ke_hoach_tb)} / 1:${num(s.rr_thuc_te_tb)}</div></div>
+      <div class="tile"><div class="k">Thắng / Thua / Hủy</div><div class="v">${s.thang} / ${s.thua} / ${s.huy}</div></div>
+      <div class="tile"><div class="k">Profit factor</div><div class="v">${num(s.profit_factor)}</div></div></div></section>
+    <section class="card"><div class="label">Báo cáo hiệu quả</div><pre>${esc(d.bao_cao.van_ban)}</pre></section>
+    <section class="card"><div class="label">Bảng điểm agent</div><pre>${esc(d.bao_cao.bang_diem || "Chưa có điểm")}</pre></section>`;
+}
+
+// ---------- gửi lệnh qua GitHub (chạy hệ thống ngay) ----------
+const MAX_WAIT_MS = 8 * 60000, FIRST_POLL_MS = 60000, POLL_MS = 20000;
+let WATCH = null, DRAFT = "";
+function jget(k) { try { return JSON.parse(store.get(k) || "null"); } catch (_) { return null; } }
+function pendingInfo() { const p = jget("qbk_sent"); return p && Date.now() - p.t < MAX_WAIT_MS ? p : null; }
+function queued() { const q = jget("qbk_queue"); return Array.isArray(q) ? q : []; }
+const mmss = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+// "HH:MM DD/MM" (giờ VN của bot) → mốc thời gian trên máy
+function lucMs(s) {
+  const m = /^(\d{1,2}):(\d{2}) (\d{1,2})\/(\d{1,2})/.exec(s || ""); if (!m) return 0;
+  const now = new Date(), d = new Date(now.getFullYear(), +m[4] - 1, +m[3], +m[1], +m[2]);
+  if (d - now > 86400000) d.setFullYear(d.getFullYear() - 1);
+  return d.getTime();
+}
+// bot đã chạy xong lệnh gửi: dữ liệu mới có thông báo "📱 Lệnh từ app: <dòng đầu>" sau lúc gửi
+function runDone(p) {
+  const ln = (p.lenh || [])[0]; if (!ln) return true;
+  const key = ln.slice(0, 40);
+  return (DATA.thong_bao || []).some((n) => n.loai === "app_lenh" && (n.tieu_de || "").includes(key) && lucMs(n.luc) >= p.t - 60000);
+}
+async function finishRun(p, ok) {
+  clearTimeout(WATCH);
+  store.del("qbk_sent");
+  if (ok !== null) store.set("qbk_done", JSON.stringify({t: Date.now(), luc: p.luc, ok}));
+  const q = queued();
+  render();
+  if (q.length && TOKEN) { store.del("qbk_queue"); if (!(await dispatch(q))) { store.set("qbk_queue", JSON.stringify(q)); render(); } }
+}
+function watchRun() {
+  clearTimeout(WATCH);
+  const p = jget("qbk_sent"); if (!p || !PASS) return;
+  const age = Date.now() - p.t;
+  if (age >= MAX_WAIT_MS) { finishRun(p, p.lenh && age < MAX_WAIT_MS + 300000 ? false : null); return; }   // lệnh quá cũ: dọn im lặng
+  WATCH = setTimeout(async () => {
+    const before = DATA.cap_nhat;
+    try { DATA = await load(PASS); } catch (_) {}
+    const cur = jget("qbk_sent");
+    if (!cur || cur.t !== p.t) return;
+    if (runDone(cur)) { await finishRun(cur, true); return; }
+    if (DATA.cap_nhat !== before) render();
+    watchRun();
+  }, Math.max(POLL_MS, FIRST_POLL_MS - age));
+}
+function runBar() {
+  const p = pendingInfo(), q = queued(), dn = jget("qbk_done");
+  if (p) return `<div class="runbar" role="status"><span class="spin" aria-hidden="true"></span><div><b>Bot đang chạy lệnh gửi lúc ${esc(p.luc)}</b> · <span id="runSec" data-t="${p.t}">${mmss(Date.now() - p.t)}</span>
+    <div class="sub">${esc((p.lenh || []).join(" · "))} – thường xong sau 2–5 phút, app tự cập nhật.${q.length ? `<br>Chờ gửi tiếp (tự gửi khi xong): <b>${esc(q.join(" · "))}</b>` : " Bấm thêm lệnh khác thì lệnh xếp hàng."}</div></div></div>`;
+  if (dn && Date.now() - dn.t < 90000) return dn.ok
+    ? `<div class="runbar ok" role="status" id="doneBar" data-t="${dn.t}">✅ <div><b>Bot đã chạy xong lệnh gửi lúc ${esc(dn.luc)}</b><div class="sub">Câu trả lời ở mục "Ra lệnh cho công ty" (tab Tổng).</div></div></div>`
+    : `<div class="runbar warn" role="status" id="doneBar" data-t="${dn.t}">⚠️ <div><b>Chưa thấy kết quả lệnh gửi lúc ${esc(dn.luc)} sau 8 phút</b><div class="sub">Bấm ⟳ để tải lại; nếu vẫn không có, xem tab Actions trên GitHub.</div></div></div>`;
+  if (q.length) return `<div class="runbar warn" role="status">🕒 <div><b>Còn lệnh chưa gửi được</b><div class="sub">${esc(q.join(" · "))}</div></div></div>`;
+  return "";
+}
+// nút đúng lệnh đang chạy / đang xếp hàng: đổi chữ, khóa để khỏi bấm trùng (nút khác vẫn bấm được)
+function markSent() {
+  const p = pendingInfo(), run = new Set((p && p.lenh) || []), q = new Set(queued());
+  document.querySelectorAll("#view [data-send]").forEach((b) => {
+    const c = b.dataset.send;
+    if (run.has(c)) { b.disabled = true; b.textContent = "⏳ Đã gửi"; }
+    else if (q.has(c)) { b.disabled = true; b.textContent = "🕒 Xếp hàng"; }
+  });
+}
+setInterval(() => {
+  const el = document.getElementById("runSec"); if (el) el.textContent = mmss(Date.now() - +el.dataset.t);
+  const dn = document.getElementById("doneBar"); if (dn && Date.now() - +dn.dataset.t >= 90000) dn.remove();
+}, 1000);
+function composer(d) {
+  const p = pendingInfo();
+  const replies = d.thong_bao.filter((n) => ["app_lenh", "tra_loi", "kien_thuc"].includes(n.loai)).slice(0, 5);
+  return `<section class="card"><div class="label">Ra lệnh cho công ty</div>
+    ${TOKEN ? "" : `<div class="banner" style="margin-top:0">Chưa cài gửi lệnh. Bấm biểu tượng ⚙️ góc trên để nhập token.</div>`}
+    <label for="cmdBox" class="sr-only">Lệnh hoặc câu hỏi</label>
+    <textarea id="cmdBox" placeholder="Nhắn PM Bàn AI, hoặc gõ lệnh: /quy · /phanbo · /ban SPOT · /spotmua bat · /thanhkhoan ETH · @kythuat câu hỏi (mỗi dòng một lệnh)">${esc(DRAFT)}</textarea>
+    <div class="row" style="margin-top:10px"><span class="sub" id="sendState">${p ? "Bot đang chạy – gửi thêm thì lệnh xếp hàng, tự gửi khi xong" : "Kết quả hiện sau khoảng 2–5 phút"}</span>
+      <button class="btn" id="sendBtn" style="white-space:nowrap;flex:none" ${!TOKEN ? "disabled" : ""}>${p ? "Xếp hàng" : "Gửi"}</button></div>
+    ${d.quy ? "" : `<div class="row" style="gap:8px;margin-top:10px"><label for="budgetInp" class="sr-only">Vốn cho mỗi loại lệnh</label>
+      <input id="budgetInp" class="inp" inputmode="decimal" placeholder="Vốn cho mỗi loại lệnh A–E (USDT ảo)">
+      <button class="btn ghost" id="budgetBtn" ${!TOKEN ? "disabled" : ""}>Cấp</button></div>`}
+    ${(() => { const sc = spotQueue(d), off = !TOKEN ? "disabled" : "";
+      return `<div class="grid2" style="margin-top:10px">
+      <button class="btn" style="background:#17345c;color:var(--blue2)" data-send="/hop" data-ask="Họp Bàn FUTURES AI ngay? Radar có vùng thì Thanh khoản, Kỹ thuật, Kiểm duyệt, Phản biện, PM cùng họp và có thể ra lệnh F (tốn khoảng 0,25–0,35 USD tiền AI); không có vùng thì không tốn." ${off}>Họp Futures AI</button>
+      <button class="btn" style="background:#3b2a5a;color:#d9c2ff" ${sc.length ? `data-send="/hopspot ${esc(sc.join(" "))}" data-ask="Họp Bàn SPOT AI cho ${esc(sc.join(", "))}? PM Spot xem từng coin và tự quyết MUA / CHỜ (khoảng 0,02–0,05 USD tiền AI mỗi coin)." ${off}` : "disabled"}>Họp Spot${sc.length ? ` · ${sc.length} coin` : " · chưa có vùng"}</button></div>`; })()}
+    ${replies.length ? `<div style="margin-top:12px">${replies.map((n) => `<div class="reply"><div class="row"><b>${esc(n.tieu_de)}</b><span class="sub">${esc(n.luc)}</span></div>
+      <pre style="margin-top:4px">${esc(n.noi_dung)}</pre></div>`).join("")}</div>` : ""}</section>`;
+}
+async function sendCommands(text) {
+  const lines = text.split("\n").map((x) => x.trim()).filter(Boolean);
+  if (!lines.length) return false;
+  if (!TOKEN) { alert("Chưa có token gửi lệnh. Bấm ⚙️ để cài."); return false; }
+  const p = pendingInfo();
+  if (!p) return dispatch(lines);
+  const q = queued(), add = lines.filter((x) => !q.includes(x) && !(p.lenh || []).includes(x));
+  if (!add.length) { alert("Lệnh này đã gửi rồi, bot đang xử lý."); return true; }
+  if (q.length + add.length > 10) { alert("Hàng chờ tối đa 10 lệnh, đợi bot chạy xong rồi gửi tiếp nhé."); return false; }
+  store.set("qbk_queue", JSON.stringify([...q, ...add]));
+  render();
+  return true;
+}
+async function dispatch(lines) {
+  const c = DATA.dieu_khien, lenh = lines.slice(0, 10);
+  let r;
+  try {
+    r = await fetch(`https://api.github.com/repos/${c.repo}/actions/workflows/${c.workflow}/dispatches`, {
+      method: "POST", headers: {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+                                "X-GitHub-Api-Version": "2022-11-28"},
+      body: JSON.stringify({ref: c.ref, inputs: {lenh: lenh.join("\n")}})});
+  } catch (_) { alert("Không gửi được: mất mạng, thử lại sau."); return false; }
+  if (r.status === 204) {
+    store.set("qbk_sent", JSON.stringify({t: Date.now(), luc: new Date().toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit"}), lenh}));
+    store.del("qbk_done");
+    render();
+    watchRun();
+    return true;
+  }
+  const msg = {401: "Token sai hoặc đã hết hạn", 403: "Token không có quyền Actions: Read and write", 404: "Token chưa được cấp quyền cho repo QBK-Company", 422: "Workflow chưa nhận lệnh (cần Merge bản mới nhất)"}[r.status];
+  alert("Không gửi được: " + (msg || ("lỗi " + r.status)));
+  return false;
+}
+// token được mã hóa bằng mật khẩu app rồi mới lưu trên máy
+async function aesKey(pass, salt, usage) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name: "PBKDF2", salt, iterations: 210000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, [usage]);
+}
+const toB64 = (u8) => btoa(String.fromCharCode(...u8));
+async function saveToken(tok) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv}, await aesKey(PASS, salt, "encrypt"), new TextEncoder().encode(tok)));
+  store.set("qbk_tok", JSON.stringify({salt: toB64(salt), iv: toB64(iv), ct: toB64(ct)}));
+  TOKEN = tok;
+}
+async function loadToken() {
+  const raw = store.get("qbk_tok"); if (!raw) return null;
+  try { const b = JSON.parse(raw);
+    const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(b.iv)}, await aesKey(PASS, b64(b.salt), "decrypt"), b64(b.ct));
+    return new TextDecoder().decode(pt); } catch (_) { return null; }
+}
+function viewCaiDat() {
+  return `<section class="card"><div class="label">Gửi lệnh từ app</div>
+    <div class="sub" style="margin-bottom:10px">Dán token GitHub (fine-grained) cho repo QBK-Company với quyền <b>Actions: Read and write</b> (gửi lệnh, họp ngay) và <b>Contents: Read and write</b> (tải tài liệu).
+    Token được mã hóa bằng mật khẩu app và chỉ lưu trên máy này.</div>
+    <label for="tokInp" class="sr-only">Token GitHub</label>
+    <input id="tokInp" class="inp" type="password" autocomplete="off" placeholder="${TOKEN ? "Đã có token (nhập để thay)" : "github_pat_..."}">
+    <div class="grid2" style="margin-top:10px"><button class="btn" id="tokSave">Lưu token</button><button class="btn red" id="tokDel" ${TOKEN ? "" : "disabled"}>Xóa token</button></div>
+    <div class="sub" id="tokMsg" style="margin-top:8px">${TOKEN ? "Trạng thái: đã cài, gửi lệnh được." : "Trạng thái: chưa cài."}</div></section>
+    <section class="card"><div class="label">Cách tạo token</div><pre>1. Mở github.com/settings/personal-access-tokens/new
+2. Repository access: Only select repositories → QBK-Company
+3. Permissions → Actions: Read and write
+4. Permissions → Contents: Read and write (để tải tài liệu)
+5. Generate token, dán vào ô trên
+Token cũ: vào github.com/settings/personal-access-tokens → chọn token → Edit → thêm quyền Contents</pre></section>
+    <button class="btn ghost" style="width:100%" data-tab="tong">Quay lại Tổng quan</button>`;
+}
+
+function render() {
+  $("#updated").textContent = "Cập nhật " + DATA.cap_nhat;
+  $("#tabs").innerHTML = TABS.map(([k, t, ic]) => `<button data-tab="${k}" class="${TAB === k ? "on" : ""}" aria-current="${TAB === k ? "page" : "false"}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</button>`).join("");
+  $("#view").innerHTML = runBar() + ({tong: viewTong, quy: viewQuy, hop: viewHop, lenh: viewLenh, tk: viewTk, so: viewSo, caidat: viewCaiDat}[TAB] || viewTong)(DATA);
+  markSent();
+}
+
+async function openApp(pass, remember) {
+  DATA = await load(pass);
+  PASS = pass;
+  TOKEN = await loadToken();
+  if (remember) store.set("qbk_pw", pass);
+  $("#lock").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  TAB = store.get("qbk_tab") || "tong";
+  if (TAB === "caidat" || TAB === "tv") TAB = "tong";
+  render();
+  watchRun();
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-spota],[data-spotloc],[data-tab],[data-filter],[data-desk],[data-copy],[data-send],[data-tksort],[data-filter-desk],[data-filter-clear],[data-mode],[data-goto],#sendBtn,#budgetBtn,#tokSave,#tokDel,#rotBtn,#rutBtn");
+  if (!t) return;
+  if (t.dataset.mode) { MODE = t.dataset.mode; store.set("qbk_mode", MODE); DESK = null; render(); return; }
+  if (t.dataset.goto) { const [tab, mode, part] = t.dataset.goto.split(":"); TAB = tab; store.set("qbk_tab", TAB); if (mode) { MODE = mode; store.set("qbk_mode", MODE); } if (part) { SPOTA = part; store.set("qbk_spota", SPOTA); } render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.filterClear) { DESK = null; render(); return; }
+  if (t.dataset.tksort) { TKSORT = t.dataset.tksort; render(); return; }
+  if (t.dataset.spotloc) { SPOTLOC = t.dataset.spotloc; render(); return; }
+  if (t.dataset.spota) { SPOTA = t.dataset.spota; store.set("qbk_spota", SPOTA); render(); return; }
+  if (t.dataset.filterDesk) { DESK = t.dataset.filterDesk; FILTER = "tat"; TAB = "lenh"; MODE = "futures"; render(); window.scrollTo(0, 0); return; }
+  if (t.id === "rotBtn" || t.id === "rutBtn") { const v = ($("#flowInp").value || "").replace(",", "."); if (!(+v > 0)) { alert("Nhập số tiền, ví dụ 500"); return; }
+    const cmd = (t.id === "rotBtn" ? "/rotvon " : "/rutvon ") + v; if (confirm("Gửi lệnh " + cmd + "?")) await sendCommands(cmd); return; }
+  if (t.dataset.send) { if (confirm(t.dataset.ask || ("Gửi lệnh " + t.dataset.send + "?"))) await sendCommands(t.dataset.send); return; }
+  if (t.id === "sendBtn") { const v = $("#cmdBox").value; t.disabled = true; if (await sendCommands(v)) { DRAFT = ""; render(); } else t.disabled = false; return; }
+  if (t.id === "budgetBtn") { const v = ($("#budgetInp").value || "").replace(",", "."); if (!(+v > 0) || v === "") { alert("Nhập số tiền, ví dụ 200"); return; } await sendCommands("/ngansach " + v); return; }
+  if (t.id === "tokSave") { const v = $("#tokInp").value.trim(); if (!v) return; await saveToken(v); render(); return; }
+  if (t.id === "tokDel") { store.del("qbk_tok"); TOKEN = null; render(); return; }
+  if (t.dataset.tab) { TAB = t.dataset.tab; store.set("qbk_tab", TAB); render(); window.scrollTo(0, 0); }
+  if (t.dataset.filter) { FILTER = t.dataset.filter; render(); }
+  if (t.dataset.desk !== undefined) { DESK = t.dataset.desk || null; render(); }
+  if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Đã chép"; } catch (_) { t.textContent = "Không chép được"; } }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "cmdBox") DRAFT = e.target.value;
+  if (e.target.id === "tkSearch") { TKQ = e.target.value; const box = $("#tkList"); if (box) box.innerHTML = tkList(DATA); }
+});
+$("#lockForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#lockMsg").textContent = "Đang giải mã…";
+  try { await openApp($("#pw").value, $("#remember").checked); $("#lockMsg").textContent = ""; }
+  catch (err) { $("#lockMsg").textContent = err.name === "OperationError" ? "Sai mật khẩu" : (err.message || "Không mở được"); }
+});
+$("#refresh").addEventListener("click", async () => { try { DATA = await load(PASS); render(); } catch (err) { alert(err.message); } });
+$("#logout").addEventListener("click", () => { store.del("qbk_pw"); location.reload(); });
+$("#settings").addEventListener("click", () => { TAB = "caidat"; render(); window.scrollTo(0, 0); });
+setInterval(async () => { if (PASS && document.visibilityState === "visible") { try { DATA = await load(PASS); render(); } catch (_) {} } }, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") watchRun(); });
+(async () => { const p = store.get("qbk_pw"); if (p) { try { await openApp(p, true); } catch (_) { store.del("qbk_pw"); } } })();
+</script>
+</body>
+</html>
