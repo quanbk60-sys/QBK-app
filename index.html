@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="QBK">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>QBK</title>
+<style>
+:root{--bg:#f2f4f7;--card:#ffffff;--card2:#eef1f5;--line:#e3e8ee;--ink:#0d1b2a;--ink2:#3d4b5a;--muted:#5b6b7b;
+--blue:#1f5eff;--blue2:#1f5eff;--green:#07734f;--red:#b4271d;--amber:#8a5300;--amberbg:#fff0d6}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button{font-family:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 0 10px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;margin:0;letter-spacing:-.2px}.sub{font-size:12px;color:var(--muted)}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);
+display:flex;align-items:center;justify-content:center;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:0 0 10px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--card2);border-radius:10px;padding:10px;min-width:0}
+.tile .k{font-size:11px;color:var(--muted)}.tile .v{font-size:15px;font-weight:600;margin-top:2px;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.long{background:#dff3ea;color:var(--green)}.short{background:#fde6e3;color:var(--red)}
+.chip{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);color:var(--ink2)}
+.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+.runbar{display:flex;gap:10px;align-items:flex-start;background:#e8efff;border:1px solid #c3d3ff;color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0}
+.runbar.ok{background:#dff3ea;border-color:#a8dcc3}.runbar.warn{background:var(--amberbg);border-color:#f1d3a1}
+.runbar .sub{margin-top:2px;word-break:break-word}
+.spin{width:16px;height:16px;border:2px solid var(--blue2);border-top-color:transparent;border-radius:50%;animation:qspin 1s linear infinite;flex:none;margin-top:1px}
+@keyframes qspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+.banner{background:var(--amberbg);border:1px solid #f1d3a1;color:var(--amber);border-radius:12px;padding:10px 12px;font-size:13px;margin:12px 0}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.av{width:30px;height:30px;border-radius:8px;background:#eef1f5;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.agent .n{font-size:12px;font-weight:600;margin-top:6px}.agent .s{font-size:11px;color:var(--muted);margin-top:2px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0}.bar>div{height:8px;background:var(--blue)}
+pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;line-height:1.5;color:var(--ink2);margin:0}
+img.chart{width:100%;border-radius:10px;margin:10px 0;border:1px solid var(--line)}
+details summary{list-style:none;cursor:pointer}details summary::-webkit-details-marker{display:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:13px;cursor:pointer}
+.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.cmd{display:flex;gap:8px;align-items:center;margin-top:8px}
+.cmd code{flex:1;background:var(--card2);border-radius:8px;padding:10px;font-size:13px;color:var(--blue2)}
+.btn{height:44px;padding:0 14px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid #cfd6df;color:var(--ink)}
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.lock .box{width:100%;max-width:360px;text-align:center}
+.lock input[type=password]{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font-size:16px;margin:14px 0 10px}
+.lock label{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:14px}
+.logo{width:64px;height:64px;border-radius:18px;background:#e8efff;color:var(--blue2);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+textarea,.inp{width:100%;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:12px;font-size:15px;font-family:inherit}
+textarea{min-height:76px;resize:vertical}.inp{height:44px}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn.red{background:transparent;border:1px solid #f2b8b1;color:var(--red)}
+.reply{border-top:1px solid var(--line);padding:10px 0}.reply b{font-size:13px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:16px 0}
+.hidden{display:none!important}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:8px 0}
+.stack>div{height:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
+.khoi{font-size:12px;font-weight:700;color:var(--blue2);margin:14px 0 6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.tbl td,.tbl th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl td:first-child,.tbl th:first-child{text-align:left}
+.tbl th{font-size:11px;color:var(--muted);font-weight:600}
+.scrollx{overflow-x:auto}
+.dept{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.dept .row b{font-size:15px}.dept .sub{margin-top:4px}
+.zone{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.score{font-weight:700;min-width:34px;text-align:right}
+svg.spark{width:100%;height:70px;display:block}
+.big{font-size:28px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 4px;position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:4}
+.seg button{height:38px;border:none;border-radius:9px;background:transparent;color:var(--ink2);font-size:14px;font-weight:700;cursor:pointer}
+.seg button.on.spot{background:#efe7fb;color:#5b2fa0}.seg button.on.futures{background:#e8efff;color:var(--blue2)}
+.tile.sp{border-left:3px solid #7c4dcc}.tile.fu{border-left:3px solid var(--blue2)}
+.room.sp{border-top:3px solid #7c4dcc}.room.fu{border-top:3px solid var(--blue2)}
+.chk{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.chk .n{color:var(--ink2)}.chk b{text-align:right;font-variant-numeric:tabular-nums}
+.lamp{width:10px;height:10px;border-radius:50%;background:var(--green)}.lamp.warn{background:var(--amber)}.lamp.bad{background:var(--red)}
+.desk{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.vz{padding:12px 0;border-bottom:1px solid var(--line)}.vz:last-child{border-bottom:none;padding-bottom:0}
+.vz .coin{font-size:17px}.vz .gia{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;margin-left:6px}
+.vzi{background:var(--card2);border-radius:10px;padding:10px 12px;margin-top:8px}
+.rng{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.st{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.dm-top{background:#dff3ea;border-color:#2e8b57;color:var(--green)}.dm-ok{border-color:#a8dcc3;color:var(--green)}
+.dm-gom{border-color:#9db8f5;color:var(--blue2)}.dm-wait{border-color:#f1d3a1;color:var(--amber)}.dm-bad{border-color:#f2b8b1;color:var(--red)}
+.dmr{padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}.dmr:last-child{border-bottom:none}
+.dbar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.dbar>i{display:block;height:6px;background:var(--blue)}
+.gom{background:#eef3ff;border:1px solid #9db8f5;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px;line-height:1.5}
+.st.in{background:#dff3ea;color:var(--green)}.st.near{background:var(--amberbg);color:var(--amber)}.st.out{background:#fde6e3;color:var(--red)}
+.str{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:6px;border-radius:2px;background:var(--line)}.dots i.on{background:#7c4dcc}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip.ob{border-color:#c9b3ef;color:#5b2fa0}.chip.fib{border-color:#9db8f5;color:var(--blue2)}.chip.kl{border-color:#e8c98f;color:var(--amber)}
+.chip.ht{border-color:#a8dcc3;color:var(--green)}.chip.fvg{border-color:#efb8d6;color:#a3306f}.chip.tm{border-color:#a8dcc3;color:#0a7f6a}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card2);border-radius:10px;padding:4px;margin:4px 0 4px}
+.seg2 button{height:36px;border:none;border-radius:8px;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer}
+.seg2 button.on{background:#efe7fb;color:#5b2fa0}
+.den{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;font-weight:600;line-height:1.45}
+.den.XANH{background:#dff3ea;border:1px solid #a8dcc3;color:var(--green)}.den.VANG{background:var(--amberbg);border:1px solid #f1d3a1;color:var(--amber)}
+.den.DO{background:#fde6e3;border:1px solid #f2b8b1;color:var(--red)}.den.THIEU{background:var(--card2);border:1px solid var(--line);color:var(--ink2)}
+.ticks{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin-top:6px}.ticks .y{color:var(--green)}.ticks .n{color:var(--red)}
+.abar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.abar>i{display:block;height:8px;background:#7c4dcc}.abar>i.hi{background:var(--green)}
+.hold{padding:10px 0;border-bottom:1px solid var(--line)}.hold:last-child{border-bottom:none}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}.lg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.topbar{display:flex;align-items:center;gap:10px;min-width:0}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);background:var(--card);border-right:1px solid var(--line);z-index:20;
+transform:translateX(-102%);transition:transform .2s ease;padding:calc(14px + env(safe-area-inset-top)) 12px 20px;overflow-y:auto;box-shadow:0 8px 30px rgba(13,27,42,.18)}
+.drawer.open{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.scrim{position:fixed;inset:0;background:rgba(13,27,42,.35);z-index:19}
+.mhead{display:flex;align-items:center;gap:10px;padding:4px 8px 6px}.mhead .logo{width:40px;height:40px;font-size:18px;border-radius:12px;margin:0}
+.mgrp{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:16px 10px 6px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 10px;border:none;border-radius:10px;background:transparent;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left}
+.mi:hover{background:var(--card2)}.mi.on{background:#e8efff;color:var(--blue)}
+.mi svg{flex:none;color:var(--muted)}.mi.on svg{color:var(--blue)}
+.mi .ld{width:10px;height:10px;border-radius:50%;margin-left:auto;background:#c3ccd6}
+.hero{border-radius:16px;padding:16px;margin:12px 0;color:#fff}
+.hero.xanh{background:#0a7f57}.hero.do{background:#b3302a}.hero.vang{background:#a86400}.hero.thieu{background:#5b6b7b}
+.hero .lights{display:flex;gap:6px;margin-top:12px}.hero .lights>div{flex:1;font-size:11px;opacity:.8}
+.hero .lights i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.35);margin-bottom:4px}
+.hero .lights>div.on{opacity:1;font-weight:700}.hero .lights>div.on i{background:#fff}
+.hero .hs{font-size:12px;opacity:.92;margin-top:6px}
+.pl{display:inline-block;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap}
+.pl.mua{background:#dff3ea;color:#07734f}.pl.ban{background:#fde6e3;color:#b4271d}.pl.cho{background:#fff0d6;color:#8a5300}.pl.giu{background:#eef1f5;color:#3d4b5a}
+.cand{display:block;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.rk{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--card2);font-size:12px;font-weight:700;align-items:center;justify-content:center;color:var(--ink2)}
+.sbar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.sbar>i{display:block;height:8px;background:var(--blue)}
+.todo{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;gap:4px;height:44px;border:none;background:none;color:var(--blue);font-size:14px;font-weight:600;cursor:pointer;padding:0}
+.tile.tl{border:1px solid var(--line);text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+.card{box-shadow:0 1px 2px rgba(13,27,42,.04)}
+/* ---------- Radar QBK (app/radar.js) ---------- */
+.rdtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 4px;position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:4}
+.rdtabs button{height:38px;border:none;border-radius:9px;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;padding:0 4px}
+.rdtabs button.on{background:#e8efff;color:var(--blue)}
+.rdtt{display:flex;overflow-x:auto;scrollbar-width:none}.rdtt::-webkit-scrollbar{display:none}.rdtt button{flex:0 0 auto;padding:0 12px;white-space:nowrap}
+.rdgi{font-size:11px;font-weight:700;color:#5b5bd6;white-space:nowrap}
+.rdnb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px 54px;gap:8px;align-items:center;width:100%;padding:9px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;font-size:12px}
+.rdnbn{display:flex;flex-direction:column;min-width:0}.rdnbn b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdnb>b{text-align:right;font-size:13px}
+.rdnbb{height:8px;border-radius:4px;background:var(--card2);overflow:hidden}.rdnbb i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#3b82f6,#7c4dcc)}
+.rdhot{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rdhc{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 4px;border:1px solid;background:none;font-family:inherit;font-size:12px;cursor:pointer;color:var(--ink)}
+.rdhc span{font-weight:700}.rdhc.in{border-color:#a8dcc3}.rdhc.in span{color:var(--green)}.rdhc.out{border-color:#f3c2bd}.rdhc.out span{color:var(--red)}
+.rdetf{display:grid;grid-template-columns:14px 64px 1fr;gap:8px;align-items:center;width:100%;padding:7px 4px;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:14px;text-align:left;cursor:pointer}
+.rdetf i{width:12px;height:12px;border-radius:50%;background:#c3ccd6}.rdetf i.in{background:#16a34a}.rdetf i.out{background:#dc2626}.rdetf b{color:var(--blue2)}.rdetf.on{background:#eef4ff;border-radius:8px}
+.rdchart{position:relative}.rdfloat{position:absolute;top:4px;z-index:3;min-width:150px;max-width:230px;background:rgba(13,27,42,.94);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.25);pointer-events:auto}
+.rdfloat b{display:block;font-size:13px;margin-bottom:2px}
+.rdsecx{padding:4px 0 12px}.rdheatbox{background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:10px}.rdbl{border-left:3px solid var(--blue)}
+.rdgv{display:grid;grid-template-columns:58px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:12px;padding:6px 0}.rdgvh{padding:2px 0 8px}
+.rdgvt{position:relative;height:14px}.rdgvt i{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.rdgvt b{position:absolute;top:6px;height:2px}.rdgvt u{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;transform:translateX(-5px)}
+.rdgvh .rdgvt{height:20px}.rdgvh .rdgvt i{top:12px;bottom:-8px}.rdgvt em{position:absolute;top:0;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;background:var(--ink);color:#fff;padding:1px 6px;border-radius:4px}
+.rdbe{position:relative;height:16px;margin:14px 0 4px;border-top:2px dashed var(--line)}.rdbe b{position:absolute;top:-2px;height:3px}
+.rdbe i{position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translateX(-8px)}.rdbe u{position:absolute;top:-10px;width:3px;height:18px;background:#e08a00;transform:translateX(-1px)}.rdgbig{margin:8px 0 2px}.rdgbig b{font-size:30px;letter-spacing:-.5px}
+.rdseg{display:flex;gap:4px;background:var(--card2);border-radius:10px;padding:4px;margin:8px 0;overflow-x:auto}
+.rdseg button{flex:1 0 auto;min-height:34px;border:none;border-radius:8px;background:transparent;color:var(--ink2);font-size:12px;font-weight:700;cursor:pointer;padding:0 10px;white-space:nowrap}
+.rdseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(13,27,42,.12)}
+.rdsvg{width:100%;height:auto;display:block;margin:6px 0}
+.rdtip{font-size:12px;color:var(--muted);background:var(--card2);border-radius:8px;padding:6px 8px;margin:2px 0 8px;min-height:30px}.rdtip.on{color:var(--ink);font-weight:600}
+.rdpop-bg{position:fixed;inset:0;z-index:40;background:rgba(13,27,42,.55);overflow-y:auto;padding:calc(12px + env(safe-area-inset-top)) 10px 24px}
+.rdpop{max-width:680px;margin:0 auto;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.rdpop .card{border:none;padding:8px 0;margin:6px 0}
+.rdbts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:6px;margin-top:10px}
+.rdbt{background:var(--card2);border-radius:10px;padding:8px;border-top:3px solid}.rdbt .k{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.rdbt .v{font-size:15px;font-weight:700;margin:2px 0}
+.rdcl{display:grid;grid-template-columns:minmax(0,1fr) 62px 46px 46px 46px;gap:4px;align-items:center;width:100%;padding:8px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;font-size:12px;text-align:right}
+.rdcl>span:first-child{text-align:left}button.rdcl{cursor:pointer}.rdcl.mute{opacity:.55}.rdclh{font-size:10px;font-weight:700;color:var(--muted);border-top:none;padding:4px 0}
+.rdcn{display:flex;align-items:center;gap:6px;min-width:0}.rdcn b{font-size:13px}.rdax{font-size:11px;fill:var(--muted)}.rdpl{font-size:11px;font-weight:700;fill:var(--ink2)}
+.rdbl{font-size:10px;font-weight:700;fill:var(--ink)}
+.rdgauge{width:100%;max-width:300px;display:block;margin:4px auto 0}
+.rdheat{border-color:#a8dcc3;color:var(--green);font-size:12px}
+.rdrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:11px 2px;border:none;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.rdrow:last-child{border-bottom:none}
+.rdl{display:flex;gap:10px;align-items:center;min-width:0}.rdname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdm{text-align:right;font-variant-numeric:tabular-nums}.rdpx{font-size:13px;font-weight:600}
+.rdr{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.rdg{font-size:12px}.rdz{font-size:11px;color:#7c4dcc;font-weight:700;white-space:nowrap}
+.rdlogo{width:32px;height:32px;border-radius:50%;flex:none;background:var(--card2);object-fit:cover}
+.rdlogo.ph{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--ink2)}
+.rdcap{font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;border:1px solid #c9d6f5;color:var(--blue2)}
+.rdcap.mid{border-color:#c9b3ef;color:#5b2fa0}.rdcap.small,.rdcap.low{border-color:#e8c98f;color:var(--amber)}.rdcap.super-low{border-color:#f0b4ae;color:#b4271d;background:#fdf0ef}
+.rdtb{display:flex;gap:4px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}.rdtb::-webkit-scrollbar{display:none}
+.rdtbc{flex:1 0 36px;display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;padding:0;cursor:pointer;font-family:inherit;color:var(--ink);min-width:36px}
+.rdtbv{font-size:10px;font-weight:700;color:var(--blue2);white-space:nowrap}.rdtbc.am .rdtbv{color:var(--red)}
+.rdtbn{font-size:9px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1}.rdtbn.ok{color:var(--green)}.rdtbn.bad{color:var(--red)}
+.rdtbb{height:120px;width:100%;display:flex;align-items:flex-end;background:var(--card2);border-radius:6px;overflow:hidden}
+.rdtbb i{display:block;width:100%;background:#2f5fd0;border-radius:6px 6px 0 0}.rdtbc.r2 .rdtbb i{background:#8fb6ff}
+.rdtbc.r1 .rdtbb i{background:#fff;box-shadow:inset 0 0 0 2px #1f5eff}.rdtbc.am .rdtbb i{background:#e0645a}
+.rdtbs{font-size:10px;font-weight:700;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdtbc.on .rdtbs{color:var(--blue);text-decoration:underline}
+.rdtbd{background:var(--card2);border-radius:10px;padding:8px 10px;font-size:12px;margin:6px 0}
+.rdtbl td:nth-child(2),.rdtbl th:nth-child(2){text-align:left}.rdtbl tr[data-rsym]{cursor:pointer}.rdtk{display:inline-flex;align-items:center;gap:6px}.rdpct{display:inline-flex;align-items:center;gap:6px}.rdpct .rdbar{width:56px;margin:0}
+
+.rdbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0}.rdbar>i{display:block;height:8px;border-radius:4px}
+.rdsc{padding:8px 0;border-bottom:1px solid var(--line)}.rdsc:last-of-type{border-bottom:none}.rdsc .sub{font-size:11px}
+.rdstate{font-size:18px;text-align:center;background:var(--card2);border-radius:12px;padding:12px}
+.rdnh,.rdn{display:grid;grid-template-columns:minmax(0,1fr) 54px repeat(4,40px);gap:4px;align-items:center}
+.rdnh{font-size:10px;color:var(--muted);font-weight:700;padding:4px 0}.rdnh span:not(:first-child){text-align:center}
+.rdn{width:100%;padding:9px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer;font-size:12px}
+.rdn>span:not(:first-child){text-align:center}.rdnn{display:flex;flex-direction:column;min-width:0}.rdnn b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdk{display:inline-block;border-radius:6px;padding:3px 0;font-weight:700;border:1px solid}.rdk.y{border-color:#f1d3a1;color:var(--amber)}.rdk.p{border-color:#c9b3ef;color:#5b2fa0}
+.rdk.b{border-color:#9db8f5;color:var(--blue2)}.rdk.g{border-color:#a8dcc3;color:var(--green)}
+.rdmv{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.rdmv:last-child{border-bottom:none}.rdmv[data-rsym],.rdmv[data-rpop],.rdcolr[data-rpop]{cursor:pointer}
+.rdmvn{display:flex;flex-direction:column;min-width:76px}
+.chip.rdsort{cursor:pointer;background:var(--card);font-family:inherit;min-height:30px}.chip.rdsort.on{background:var(--blue);border-color:var(--blue);color:#fff}
+button.chip{cursor:pointer;background:var(--card);font-family:inherit}
+.rdscroll{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 8px;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rdscroll::-webkit-scrollbar{display:none}
+.rdscroll button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:14px;font-weight:600;font-family:inherit;white-space:nowrap;cursor:pointer}
+.rdscroll button i{font-style:normal;font-size:12px;font-weight:700;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.rdscroll button.on{background:var(--blue);border-color:var(--blue);color:#fff}.rdscroll button.on i{background:rgba(255,255,255,.22);color:#fff}
+.rdpks{display:flex;flex-direction:column;gap:8px;margin-top:8px}.rdpk{display:flex;align-items:center;gap:8px}.rdpk>.sub{flex:none;min-width:56px}
+.rdpkw{position:relative;flex:1;min-width:0}.rdpkw .inp{height:42px;font-size:15px;padding:0 38px 0 12px}
+.rdpkx{position:absolute;right:4px;top:5px;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:15px;cursor:pointer}
+.rdpkl{position:absolute;left:0;right:0;top:46px;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(13,27,42,.16);max-height:340px;overflow:auto;padding:4px}
+.rdpkr{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;background:none;padding:6px 8px;border-radius:8px;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.rdpkr:hover,.rdpkr:focus-visible{background:var(--card2)}.rdpkr .sub{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdpkh{padding:8px;font-size:12px;color:var(--muted)}
+.rdlive{margin:8px 2px 0}
+.rdsel{display:flex;align-items:center;gap:6px}.rdsel select{height:40px;max-width:220px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:14px;font-weight:600;font-family:inherit;padding:0 10px}
+.rdsv{cursor:pointer;border:1px solid var(--line);border-top:3px solid var(--c);text-align:left;font-family:inherit;color:var(--ink)}.rdsv.on{box-shadow:0 0 0 2px var(--c) inset}
+.rdsvp{font-size:12px;font-weight:700;color:var(--c)}
+.rdtmap{position:relative;width:100%;aspect-ratio:100/140;max-height:620px;margin:10px 0;border-radius:10px;overflow:hidden;background:var(--card2)}
+.rdtm{position:absolute;box-sizing:border-box;border:1px solid var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;overflow:hidden;color:#fff;font-family:inherit;font-size:10px;cursor:pointer;text-align:center}
+.rdtm.in{background:rgba(22,163,74,var(--al))}.rdtm.out{background:rgba(220,38,38,var(--al))}.rdtm b,.rdtm span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdmb{height:6px;border-radius:3px;background:#dc2626;overflow:hidden;margin-top:6px}.rdmb i{display:block;height:6px;background:#16a34a}
+.rdbub{background:var(--card2);border-radius:12px}.rdbub circle{cursor:pointer}.rdbbs{font-weight:800;fill:#fff;pointer-events:none}.rdbbp{font-weight:700;pointer-events:none}.rdbbp.ok{fill:#eafff3}.rdbbp.bad{fill:#fff0ef}
+.rdcols{display:flex;flex-direction:column}.rdcolr{display:grid;grid-template-columns:20px 56px minmax(0,1fr) 68px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;cursor:pointer}.rdcolr>span:last-child{text-align:right;font-weight:700}
+.rdprog{display:flex;height:8px;border-radius:4px;background:var(--card2);overflow:hidden;min-width:90px}.rdprog i{background:#16a34a}.rdprog b{background:#e08a00}
+.rdlsg{position:relative;height:8px;border-radius:4px;margin:8px 0 4px;background:linear-gradient(90deg,#dc2626,#e3e8ee 50%,#16a34a)}.rdlsg i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.rdvs td,.rdvs th{white-space:nowrap}
+.rdfav{border:none;background:none;font-size:17px;line-height:1;color:#c3ccd6;cursor:pointer;padding:4px;font-family:inherit}.rdfav.on{color:#e0a100}
+.rdfavb{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}.rdfavb.on{border-color:#e0a100;color:#a06d00;background:#fff7e0}
+.rdstrip button.rdstr{display:flex;align-items:center;gap:6px;border-radius:10px;font-size:12px}.rdstrip button.rdstr span{font-weight:600}.rdstrip button.rdstr[disabled]{cursor:default;opacity:1}
+th .rdsort{border:none;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;white-space:nowrap}th .rdsort.on{color:var(--blue)}
+.rdtbl th.on{color:var(--blue)}
+.rdtr{display:block;width:100%;padding:12px 0;border:none;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}.rdtr:last-child{border-bottom:none}
+.rdtra{display:flex;gap:10px;align-items:center}.rdtrn{flex:1;min-width:0}.rdtrn b{font-size:15px}
+.rdtrb{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:7px 0 0 42px}
+.rdgem{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;background:var(--card2);color:var(--ink2)}.rdphu{font-size:11px;font-weight:700;color:#7c4dcc}
+.rdnav{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;margin:12px 0 4px;position:sticky;top:calc(68px + env(safe-area-inset-top));z-index:5}
+.rdmbtn{flex:none;height:40px;padding:0 14px;border-radius:9px;border:none;background:#e8efff;color:var(--blue);font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.rdnavt{display:flex;flex-direction:column;min-width:0}.rdnavt b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rdnavt .sub{font-size:11px}
+.rdmenu{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:6px 0 10px}.rdmenu .label{margin:10px 0 6px}.rdmenu .label:first-child{margin-top:0}
+.rdmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rdmg button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:13px;font-weight:600;font-family:inherit;text-align:left;padding:6px 10px;cursor:pointer}
+.rdmg button.on{background:#e8efff;border-color:#9db8f5;color:var(--blue)}
+.rdsub{position:static;margin-top:4px}
+.rdrk{display:grid;grid-template-columns:24px 28px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;padding:9px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;text-align:left;font-size:13px}
+button.rdrk{cursor:pointer}.rdrkn{min-width:0}.rdrkn .sub{font-size:11px}.rdrkv{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.rdrkv .chip{margin-top:2px}
+.rdg7{display:inline-flex;gap:2px;flex-wrap:wrap}.rdg7 i{font-style:normal;font-size:10px;font-weight:700;color:#fff;border-radius:4px;padding:1px 4px}
+.rdpr{margin-top:10px}.rdprr{display:grid;grid-template-columns:78px minmax(0,1fr) 70px;gap:6px;align-items:center;font-size:11px;padding:2px 0;font-variant-numeric:tabular-nums}
+.rdprr>span:last-child{text-align:right;font-weight:700}.rdprr.now{background:#fff6d6;border-radius:6px;font-weight:700}
+.rdls{display:block;height:8px;border-radius:4px;background:#dc2626;overflow:hidden;margin:4px 0}.rdls i{display:block;height:8px;background:#16a34a}
+.rdhl,.rdhlh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px 70px;gap:8px;align-items:center;width:100%;padding:9px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;text-align:left;font-size:12px;cursor:pointer}
+.rdhl.nohd,.rdhlh.nohd{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 44px}
+.rdhl>b{text-align:right}.rdhlh{font-size:10px;font-weight:700;color:var(--muted);border-top:none;cursor:default;padding:4px 0}.rdhlh span:nth-child(n+3){text-align:right}
+.rdbr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 66px;gap:8px;align-items:center;width:100%;min-height:52px;padding:8px 0;border:none;border-top:1px solid var(--line);background:none;color:var(--ink);font-family:inherit;text-align:left;cursor:pointer}
+.rdbr>b{text-align:right;font-size:13px;white-space:nowrap}.rdbrn{display:flex;flex-direction:column;min-width:0}.rdbrn b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdbrn .sub{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdbrc{position:relative;height:16px;border-radius:4px;background:var(--card2);overflow:hidden}.rdbrc i{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:#3b82f6}
+.rdbrc.mid::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#b9c3cf}.rdbrc i.in{left:auto;background:#16a34a}.rdbrc i.out{left:auto;background:#dc2626}.rdbrc i.mfi{background:#7c4dcc}
+.rdai5{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rdai5n{width:24px;height:24px;border-radius:50%;background:var(--card2);color:var(--ink2);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rdai5t{font-size:13px;font-weight:700;margin:2px 0 4px}.rdaip{margin:2px 0 0;font-size:14px;line-height:1.5}
+.rdkl{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;padding:6px 12px;border-radius:10px}.rdkl span{font-size:12px;font-weight:600;opacity:.8}
+.rdkl.do{background:#fde6e3;color:var(--red)}.rdkl.vang{background:var(--amberbg);color:var(--amber)}.rdkl.xanh{background:#dff3ea;color:var(--green)}
+.rdaic{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:flex-start;padding:6px 0;font-size:14px;line-height:1.45}.rdaic .chip{font-size:12px;min-height:26px}
+.rdai{border-left:4px solid #5b5bd6}.rdloc{border-left-color:#0a9396}
+.rdaid{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;margin-top:3px;font-size:13px;line-height:1.45}
+/* ---------- bản gọn 09/12/2026: 3 mục Coin A · Smart Money · Lệnh E, thanh điều hướng dưới ---------- */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--card);border-top:1px solid var(--line);
+padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(13,27,42,.06)}
+.bnav .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border:none;border-radius:12px;
+background:transparent;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;position:relative}
+.bnav button svg{width:24px;height:24px}
+.bnav button.on{background:#e8efff;color:var(--blue)}
+.bnav .dot2{position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;border:2px solid var(--card)}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi .tile{padding:12px}
+.kpi .tile .v{font-size:20px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+.kpi .tile .k2{font-size:12px;margin-top:2px;font-variant-numeric:tabular-nums}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:14px 0 4px;padding:4px;position:sticky;top:calc(70px + env(safe-area-inset-top));z-index:4;
+background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px rgba(13,27,42,.05)}
+.tabs button{min-height:48px;padding:4px 2px;border:none;border-radius:10px;background:transparent;color:var(--ink2);
+font-size:13px;font-weight:700;cursor:pointer;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs button .n{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+.tabs button.on .n{color:rgba(255,255,255,.75)}
+.crow{padding:12px 0;border-top:1px solid var(--line)}.crow:first-child{border-top:none;padding-top:4px}
+.crow summary{display:block}
+.crow .top{display:flex;align-items:center;gap:10px}
+.crow .nm{flex:1;min-width:0}.crow .nm b{font-size:17px}
+.crow .sc{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;min-width:56px;text-align:right}
+.crow .sc.hi{color:var(--green)}
+.chk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.chk4 span{font-size:11px;font-weight:700;text-align:center;padding:5px 2px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chk4 .y{background:#dff3ea;color:var(--green)}.chk4 .n{background:#fde6e3;color:var(--red)}
+.more{font-size:12px;color:var(--blue);font-weight:600;margin-top:8px}
+details[open] .more{display:none}
+.ord{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.ord .hd{display:flex;align-items:center;gap:8px}
+.ord .hd b{font-size:15px}.ord .hd .st2{margin-left:auto}
+.ord .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.ord .nums div{background:var(--card2);border-radius:8px;padding:8px}
+.ord .nums .k{font-size:11px;color:var(--muted)}.ord .nums .v{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.st2{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;background:var(--card2);color:var(--ink2)}
+.st2.run{background:#e8efff;color:var(--blue)}.st2.win{background:#dff3ea;color:var(--green)}.st2.loss{background:#fde6e3;color:var(--red)}.st2.wait{background:var(--amberbg);color:var(--amber)}
+.price{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.trend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.trend div{background:var(--card2);border-radius:10px;padding:8px 10px;font-size:13px}
+.trend .k{font-size:11px;color:var(--muted)}
+.note{border-left:3px solid #c9d4e2;padding:2px 0 2px 10px;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.55}
+.msg{padding:10px 0;border-top:1px solid var(--line)}.msg:first-child{border-top:none}
+.msg b{font-size:13px}.msg pre{margin-top:4px;font-size:12px}
+.hbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px;position:relative}
+.hbar>i{display:block;height:8px}
+.hbar>u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+</style>
+</head>
+<body>
+<div id="lock" class="lock">
+  <form class="box" id="lockForm">
+    <div class="logo" aria-hidden="true">Q</div>
+    <h1>QBK</h1>
+    <div class="sub">Dữ liệu đã mã hóa · nhập mật khẩu app</div>
+    <label for="pw" class="sr-only">Mật khẩu</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu app" required>
+    <label><input type="checkbox" id="remember"> Ghi nhớ trên máy này</label>
+    <button class="btn" style="width:100%" type="submit">Mở</button>
+    <p id="lockMsg" class="sub bad" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header><div class="wrap">
+    <div style="min-width:0"><h1 id="title">QBK</h1><div class="sub" id="updated"></div></div>
+    <div style="display:flex;gap:8px">
+      <button class="icon-btn" id="refresh" aria-label="Tải lại dữ liệu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+      <button class="icon-btn" id="settings" aria-label="Cài đặt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </div></header>
+  <main class="wrap" id="view"></main>
+  <nav class="bnav" aria-label="Chọn mục"><div class="in">
+    <button data-tab="coin" aria-label="Coin Điểm A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.5h-3.2a1.6 1.6 0 0 0 0 3.2h1.4a1.6 1.6 0 0 1 0 3.2H9.5M12 7.5v1.8M12 15.9v1.6"/></svg>Coin A<i class="dot2" id="ldCoin" aria-hidden="true"></i></button>
+    <button data-tab="radar" aria-label="Smart Money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Smart Money</button>
+    <button data-tab="lenh" aria-label="Lệnh E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/><path d="M14 7h4v4"/></svg>Lệnh E<i class="dot2" id="ldE" aria-hidden="true"></i></button>
+  </div></nav>
+</div>
+
+<script>
+"use strict";
+// Bản gọn 09/12/2026 (chủ: chỉ giữ Coin · Điểm A, Smart Money, lệnh E). Smart Money vẽ ở app/radar.js
+// (dùng chung DATA, PASS, TAB, decrypt, esc, num, px, $, store, render, navPush, navUp ở đây).
+let DATA = null, PASS = null, TAB = "coin", TOKEN = null, CSUB = "uv", ESUB = "chay", AQ = "", DRAFT = "", UVALL = false;
+const UV_SHOW = 10;                    // ứng viên: hiện 10 coin đầu (đủ 4 điều kiện lên trước), bấm "Xem thêm" để hiện hết
+const TITLES = {coin: "Coin · Điểm A", radar: "Smart Money", lenh: "Lệnh E", caidat: "Cài đặt"};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nul = (x) => x === null || x === undefined;
+const num = (x, d = 2) => nul(x) ? "–" : Number(x).toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const sign = (x, d = 2) => nul(x) ? "–" : (x >= 0 ? "+" : "") + num(x, d);
+const cls = (x) => nul(x) ? "" : x >= 0 ? "ok" : "bad";
+const px = (x) => nul(x) ? "–" : x >= 100 ? num(x, 2) : x >= 1 ? num(x, 4) : Number(x).toPrecision(5);
+const f1 = (x) => num(x, 1);
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+                set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+const DEN_ICON = {XANH: "🟢", VANG: "🟡", DO: "🔴", THIEU: "⚪"};
+const SPOT_KIND = {MUA: ["Mua", "ok"], BAN: ["Bán", "bad"], BAN_CHU_KY: ["Bán chu kỳ", "warn"]};
+const subTabs = (key, cur, items) => `<div class="tabs" role="group">${items.map(([k, t, n]) =>
+  `<button data-${key}="${k}" class="${cur === k ? "on" : ""}" aria-pressed="${cur === k}">${t}<span class="n">${nul(n) ? "&nbsp;" : n}</span></button>`).join("")}</div>`;
+const note = (t) => `<div class="note">${t}</div>`;
+
+// ---------- giải mã (AES-256-GCM, khóa PBKDF2-SHA256, khớp qbk/crypto_box.py) ----------
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+// khóa sinh từ mật khẩu (PBKDF2, chậm) được nhớ trong phiên: các tệp của cùng một lượt xuất dùng chung salt → sinh 1 lần
+const KEYS = new Map();
+function boxKey(box, pass) {
+  const id = box.salt + "|" + box.iter + "|" + pass;
+  if (!KEYS.has(id)) {
+    const k = (async () => {
+      const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey({name: "PBKDF2", salt: b64(box.salt), iterations: box.iter, hash: "SHA-256"},
+                                     base, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+    })();
+    k.catch(() => KEYS.delete(id));
+    KEYS.set(id, k);
+    if (KEYS.size > 6) KEYS.delete(KEYS.keys().next().value);
+  }
+  return KEYS.get(id);
+}
+async function decrypt(box, pass) {
+  const key = await boxKey(box, pass);
+  const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(box.iv)}, key, b64(box.ct));
+  if (box.z === "gzip") {          // dữ liệu được nén trước khi mã hóa
+    if (typeof DecompressionStream === "undefined") throw new Error("Trình duyệt quá cũ, chưa giải nén được dữ liệu (cần iOS 16.4 / Chrome 80 trở lên)");
+    const raw = await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    return JSON.parse(new TextDecoder().decode(raw));
+  }
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+let LAST_LOAD = 0, LAST_CAP = null;
+async function load(pass) {
+  // "no-cache": luôn hỏi lại máy chủ (ETag) – tệp không đổi thì trình duyệt dùng bản đã tải, không tải lại
+  const r = await fetch("data.enc.json", {cache: "no-cache"});
+  if (!r.ok) throw new Error("Chưa có dữ liệu (lần chạy đầu chưa xong?)");
+  const d = await decrypt(await r.json(), pass);
+  d.lenh = (d.lenh || []).filter((o) => o.hang === "E");      // dữ liệu bản cũ (trước bản gọn) có cả lệnh khác
+  d.thong_bao = d.thong_bao || [];
+  LAST_LOAD = Date.now();
+  // lượt xuất mới lên app: tải ngầm Smart Money mới (vẫn hiện bản đang có tới khi tải xong)
+  if (LAST_CAP !== null && d.cap_nhat !== LAST_CAP && typeof loadRadar === "function" && RADAR) loadRadar(true);
+  LAST_CAP = d.cap_nhat;
+  return d;
+}
+
+// =====================================================================
+// COIN · ĐIỂM A
+// =====================================================================
+const full = (r) => !!(r.du && r.du.diem && r.du.sma && r.du.ema !== false && r.du.den);
+function kindA(r) {
+  if (full(r)) return ["Mua", "win"];
+  if (r.du && r.du.diem && r.du.sma && r.du.den && r.du.ema === false) return ["Chờ EMA20", "wait"];
+  return ["Chưa đủ", ""];
+}
+function chk4(r, mua) {
+  const du = r.du || {}, it = [[du.diem, "A ≥ " + num(mua, 0)], [du.sma, "SMA200"], [du.ema !== false, "EMA20"], [du.den, "Đèn xanh"]];
+  return `<div class="chk4">${it.map(([y, t]) => `<span class="${y ? "y" : "n"}">${y ? "✓" : "✗"} ${t}</span>`).join("")}</div>`;
+}
+function aBar(x, mua) { const v = nul(x) ? 0 : Math.max(0, Math.min(100, x)); return `<div class="abar" role="img" aria-label="Điểm A ${num(x, 1)} trên 100"><i class="${v >= mua ? "hi" : ""}" style="width:${v}%"></i></div>`; }
+function aSpark(h, mua, ban) {         // Điểm A theo ngày (60 ngày), vạch ngưỡng mua / bán
+  if (!h || h.length < 2) return "";
+  const X = (i) => (i / (h.length - 1) * 300).toFixed(1), Y = (v) => (62 - v / 100 * 56).toFixed(1);
+  return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="Điểm A theo ngày, từ ${num(h[0][1], 0)} tới ${num(h[h.length - 1][1], 0)}">
+    <line x1="0" y1="${Y(mua)}" x2="300" y2="${Y(mua)}" stroke="#a8dcc3" stroke-dasharray="4 3" stroke-width="1"/><line x1="0" y1="${Y(ban)}" x2="300" y2="${Y(ban)}" stroke="#f2b8b1" stroke-dasharray="4 3" stroke-width="1"/>
+    <polyline points="${h.map((r, i) => `${X(i)},${Y(r[1])}`).join(" ")}" fill="none" stroke="#7c4dcc" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <div class="row sub"><span>${esc(h[0][0])}</span><span>xanh: mua ${num(mua, 0)} · đỏ: bán ${num(ban, 0)}</span><span>${esc(h[h.length - 1][0])}</span></div>`;
+}
+function aDetail(r, a) {               // 3 nhóm điểm + biểu đồ 60 ngày + 8 chỉ số
+  if (!r || !r.nhom) return "";
+  const groups = r.nhom.map((g) => `<div class="dmr"><div class="row"><span>${esc(g.ten)}</span><b>${nul(g.diem) ? "chưa có" : num(g.diem, 0)}</b></div>${aBar(g.diem, 101)}</div>`).join("");
+  const rows = (r.chi_so || []).map((i) => `<div class="row" style="padding:5px 0;font-size:13px;border-bottom:1px solid var(--line)"><span>${esc(i.ten)}<br><span class="sub">${esc(i.nhom)} · tốt khi ${esc(i.tot)}</span></span>
+    <b style="white-space:nowrap;text-align:right">${esc(i.hien_thi)}${nul(i.hang) ? "" : `<br><span class="sub">hạng ${num(i.hang, 0)}%</span>`}</b></div>`).join("");
+  return `<div class="vzi"><div class="label" style="margin-bottom:4px">3 nhóm điểm</div>${groups}</div>
+    <div class="vzi"><div class="label" style="margin-bottom:4px">Điểm A 60 ngày</div>${aSpark(r.bieu_do, a.nguong.mua, a.nguong.ban) || `<div class="sub">Chưa đủ lịch sử</div>`}</div>
+    <div class="vzi"><div class="label" style="margin-bottom:4px">8 chỉ số</div>${rows}
+    <div class="sub" style="margin-top:6px">Mỗi chỉ số xếp hạng % trong rổ top 100 hôm nay; 3 nhóm nặng như nhau, cần ≥ 2 nhóm mới có điểm.</div></div>`;
+}
+function candRow(a, r, i) {
+  const k = kindA(r), d = (a.chi_tiet || {})[r.coin] || r, mua = a.nguong.mua;
+  return `<details class="crow"><summary><div class="top">${nul(i) ? "" : `<span class="rk">${i + 1}</span>`}
+      <div class="nm"><b>${esc(r.coin)}</b> <span class="st2 ${k[1]}">${k[0]}</span><br><span class="sub">TB 14 ngày ${f1(r.tb14)}${d.gia_dong ? " · giá " + px(d.gia_dong) : ""}</span></div>
+      <div class="sc ${!nul(r.diem) && r.diem >= mua ? "hi" : ""}">${f1(r.diem)}</div></div>
+    ${aBar(r.diem, mua)}${chk4(r, mua)}<div class="more">Bấm để xem 8 chỉ số ›</div></summary>${aDetail(d, a)}</details>`;
+}
+function aList(a) {
+  const q = AQ.trim().toUpperCase();
+  if (!q) return `<div class="sub" style="padding:8px 0">Gõ tên coin (ví dụ LINK) để xem Điểm A, SMA200, EMA20, đèn và 8 chỉ số. Rổ ${a.so_coin_ro || 0} coin top 100 Binance.</div>`;
+  const rows = Object.values(a.chi_tiet || {}).filter((r) => (r.coin || "").toUpperCase().includes(q))
+    .sort((x, y) => (y.diem ?? -1) - (x.diem ?? -1)).slice(0, 12);
+  if (!rows.length) return `<div class="empty">Không có “${esc(q)}” trong rổ (top 100 khối lượng Binance, đã loại stablecoin, meme, token bọc)</div>`;
+  return rows.map((r) => candRow(a, r, null)).join("");
+}
+function holdRow(a, p) {
+  const ban = a.nguong.ban, sell = p.nhan === "BAN", tb = p.tb14, w = nul(tb) ? 0 : Math.max(0, Math.min(100, tb));
+  return `<div class="crow"><div class="top"><div class="nm"><b>${esc(p.coin)}</b> <span class="st2 ${sell ? "loss" : "win"}">${sell ? "Bán" : "Giữ"}</span><br>
+      <span class="sub">vốn ${px(p.gia_von)} · giá ${px(p.gia)} · ${num(p.gia_tri, 0)} USD</span></div>
+      <div class="sc ${cls(p.lai_pct)}" style="font-size:20px">${sign(p.lai_pct, 1)}%</div></div>
+    <div class="row sub" style="margin-top:8px"><span>TB 14 ngày <b class="${!nul(tb) && tb < ban ? "bad" : ""}">${f1(tb)}</b> · bán khi &lt; ${num(ban, 0)}</span><span>A hôm nay ${f1(p.diem)}</span></div>
+    <div class="hbar" role="img" aria-label="TB 14 ngày ${f1(tb)}, ngưỡng bán ${num(ban, 0)}"><i style="width:${w}%;background:${!nul(tb) && tb < ban ? "var(--red)" : "#7c4dcc"}"></i><u style="left:${ban}%"></u></div>
+    ${p.ly_do_ban ? `<div class="sub bad" style="margin-top:4px">${esc(p.ly_do_ban)}</div>` : ""}</div>`;
+}
+function codeLines(rows) {             // giá trị sổ code và giữ BTC theo ngày, % so với ngày đầu
+  const S = [[1, "Sổ code", "#7c4dcc"], [3, "Giữ BTC", "#8a5300"]];
+  if (!rows || rows.length < 2) return `<div class="empty">Đường so sánh hiện khi có từ 2 ngày dữ liệu</div>`;
+  const ser = S.map(([k, n, c]) => { const b = rows.find((r) => r[k])?.[k]; return [n, c, rows.map((r) => (r[k] && b ? (r[k] / b - 1) * 100 : null))]; })
+    .filter((s) => s[2].some((v) => v !== null));
+  if (!ser.length) return `<div class="empty">Chưa có số liệu so sánh</div>`;
+  const all = ser.flatMap((x) => x[2]).filter((v) => v !== null), lo = Math.min(0, ...all), hi = Math.max(0, ...all), span = (hi - lo) || 1;
+  const X = (i) => (i / (rows.length - 1) * 300).toFixed(1), Y = (v) => (64 - (v - lo) / span * 58).toFixed(1);
+  const paths = ser.map(([n, c, v]) => { const pts = v.map((y, i) => y === null ? null : `${X(i)},${Y(y)}`).filter(Boolean).join(" ");
+    return pts ? `<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""; }).join("");
+  const last = ser.map(([n, c, v]) => { const y = [...v].reverse().find((t) => t !== null); return `<span><i style="background:${c}"></i>${esc(n)} ${y === undefined ? "–" : sign(y, 1) + "%"}</span>`; }).join("");
+  return `<svg class="spark" viewBox="0 0 300 70" preserveAspectRatio="none" role="img" aria-label="So sánh sổ code với giữ BTC theo ngày">
+    <line x1="0" y1="${Y(0)}" x2="300" y2="${Y(0)}" stroke="#e3e8ee" stroke-width="1"/>${paths}</svg>
+    <div class="lg">${last}</div><div class="row sub"><span>${esc(rows[0][0])}</span><span>${esc(rows[rows.length - 1][0])}</span></div>`;
+}
+function viewCoin(d) {
+  const a = d.spot_a;
+  if (!a) return `<section class="card empty">Coin · Điểm A chưa bật</section>`;
+  const den = a.den || "THIEU", hc = {XANH: "xanh", VANG: "vang", DO: "do"}[den] || "thieu";
+  const mua = a.nguong.mua, ban = a.nguong.ban, toi = a.nguong.toi_da, c = a.code;
+  const held = c ? c.vi_the : [], U = (a.ung_vien || []).slice().sort((x, y) => full(y) - full(x));
+  const nFull = U.filter(full).length, heldSet = new Set(held.map((p) => p.coin));
+  let h = `<section class="hero ${hc}"><div class="row" style="align-items:flex-start"><div><div style="font-size:12px;opacity:.9">ĐÈN MVRV BTC</div>
+      <b style="font-size:19px">${DEN_ICON[den] || "⚪"} ${esc(a.den_ten || "Chưa chấm điểm")}</b></div>
+      <div style="text-align:right"><div style="font-size:12px;opacity:.9">MVRV</div><div class="big" style="color:#fff">${nul(a.mvrv) ? "–" : num(a.mvrv, 2)}</div></div></div>
+    <div class="lights">${[["XANH", "Xanh < " + num(a.nguong.xanh, 2)], ["VANG", "Vàng"], ["DO", "Đỏ > " + num(a.nguong.do, 2)]].map(([k, t]) =>
+      `<div class="${den === k ? "on" : ""}"><i></i>${t}</div>`).join("")}</div>
+    <div class="hs">${a.ngay ? `Chấm ngày ${esc(a.ngay)} · rổ ${a.so_coin_ro} coin top 100 Binance` : "Chấm mỗi ngày khoảng 7:15 giờ VN"}${a.che_do !== "chay" ? " · đang chạy thử" : ""}</div></section>`;
+  if (a.loi_cham) h += `<div class="banner">Lần chấm điểm gần nhất lỗi (${esc(a.loi_cham.loi)}) · bot thử lại ở lượt chạy sau</div>`;
+  h += `<section class="kpi">
+    <div class="tile"><div class="k">Sổ code (ví ảo)</div><div class="v">${c ? num(c.gia_tri, 0) : "–"}</div><div class="k2 ${cls(c && c.lai_pct)}">${c ? sign(c.lai_pct) + "% · vốn " + num(c.von, 0) : "chưa mở sổ"}</div></div>
+    <div class="tile"><div class="k">Đang giữ</div><div class="v">${held.length} / ${toi}</div><div class="k2 sub">${c ? "tiền mặt " + num(c.tien_mat, 0) + " USD" : ""}</div></div>
+    <div class="tile"><div class="k">Đủ 4 điều kiện</div><div class="v ${nFull ? "ok" : ""}">${nFull}</div><div class="k2 sub">trên ${U.length} coin A ≥ ${num(mua, 0)}</div></div>
+    <div class="tile"><div class="k">Sụt từ đỉnh sổ</div><div class="v ${c && c.sut_giam_pct < 0 ? "bad" : ""}">${c ? sign(c.sut_giam_pct, 1) + "%" : "–"}</div><div class="k2 sub">${c && c.tu_luc ? "từ " + esc(String(c.tu_luc).slice(0, 10)) : ""}</div></div></section>`;
+  const sells = held.filter((p) => p.nhan === "BAN"), buys = U.filter((r) => full(r) && !heldSet.has(r.coin));
+  h += `<section class="card"><div class="label">Hôm nay</div>
+    ${sells.map((p) => `<div class="todo"><span class="st2 loss">Bán</span><span><b>${esc(p.coin)}</b> <span class="sub">${esc(p.ly_do_ban || "theo luật bán")}</span></span></div>`).join("")}
+    ${buys.map((r) => `<div class="todo"><span class="st2 win">Đạt</span><span><b>${esc(r.coin)}</b> <span class="sub">Điểm A ${f1(r.diem)} · đủ 4 điều kiện${held.length >= toi ? " · sổ đã đủ " + toi + " coin" : ""}</span></span></div>`).join("")}
+    ${!sells.length && !buys.length ? `<div class="todo"><span class="st2">Giữ</span><span><b>${den === "XANH" ? "Không có coin mới đủ điều kiện" : "Đèn chưa xanh: không mua mới"}</b> <span class="sub">coin đang giữ vẫn theo luật bán</span></span></div>` : ""}
+    <div class="sub" style="margin-top:8px">Coin mới đạt, mua, bán đều được báo qua Telegram.</div></section>`;
+  const L = (c && c.lenh) || [];
+  h += subTabs("csub", CSUB, [["uv", "Ứng viên", U.length], ["giu", "Đang giữ", held.length], ["tim", "Tìm coin"], ["lenh", "Lệnh", L.length]]);
+  if (CSUB === "giu") {
+    h += `<section class="card">${held.length ? held.map((p) => holdRow(a, p)).join("") : `<div class="empty">${a.che_do !== "chay" ? "Chưa mua (đang chạy thử)" : "Chưa giữ coin nào"}</div>`}
+      ${note(`Bán khi Điểm A trung bình 14 ngày &lt; ${num(ban, 0)} (vạch đen trên thanh), rơi khỏi rổ top 100 hoặc sàn gỡ coin.`)}</section>`;
+  } else if (CSUB === "tim") {
+    h += `<section class="card"><label for="aSearch" class="sr-only">Tìm coin</label>
+      <input id="aSearch" class="inp" placeholder="Tìm coin, ví dụ LINK" value="${esc(AQ)}" autocomplete="off" autocapitalize="characters"><div id="aList" style="margin-top:8px">${aList(a)}</div></section>`;
+  } else if (CSUB === "lenh") {
+    h += `<section class="card"><div class="label">Lệnh sổ code</div>${L.length ? L.map((o) => { const k = SPOT_KIND[o.loai] || [o.loai, ""];
+      return `<div class="zone"><span><b class="${k[1]}">${k[0]}</b> ${esc(o.coin)} · ${num(o.usd)} USD @ ${px(o.gia)}<br><span class="sub">${esc(o.ly_do || "")}${nul(o.lai_pct) ? "" : ` · <b class="${cls(o.lai_pct)}">${sign(o.lai_pct)}%</b>`}</span></span><span class="sub" style="white-space:nowrap">${esc(o.luc_vn || o.luc)}</span></div>`; }).join("")
+      : `<div class="empty">Chưa có lệnh</div>`}</section>
+      <section class="card"><div class="label">Sổ code so với giữ BTC · từ ${esc(a.bat_dau || "–")}</div>${codeLines(a.so_sanh)}</section>`;
+  } else {
+    const shown = UVALL ? U : U.slice(0, UV_SHOW);
+    h += `<section class="card">${U.length ? shown.map((r, i) => candRow(a, r, i)).join("")
+      + (U.length > UV_SHOW ? `<button class="btn ghost" style="width:100%;margin-top:10px" data-uvall="1">${UVALL ? "Thu gọn" : `Xem thêm ${U.length - UV_SHOW} coin`}</button>` : "")
+      : `<div class="empty">${a.ngay ? "Hôm nay không coin nào đạt Điểm A ≥ " + num(mua, 0) : "Chưa chấm điểm"}</div>`}
+      ${note(`Mua khi đủ 4: đèn xanh + Điểm A ≥ ${num(mua, 0)} + giá đóng hôm qua trên SMA200 và trên EMA20. Điểm cao mua trước, tối đa ${toi} coin, mỗi coin 1/${toi} sổ. Backtest 2018 → nay: lãi ~ngang giữ BTC, sụt ~40%; từ 2025 kết quả yếu và nhạy với ngưỡng.`)}</section>`;
+  }
+  return h;
+}
+
+// =====================================================================
+// LỆNH E (futures ví ảo, code tự đặt)
+// =====================================================================
+const ST_E = {CHO_KHOP: ["Chờ khớp", "wait"], DANG_CHAY: ["Đang chạy", "run"], THANG: ["Thắng", "win"], THUA: ["Thua", "loss"], HUY: ["Hủy", ""]};
+function pill(h) { return `<span class="pill ${h === "LONG" ? "long" : "short"}">${esc(h)}</span>`; }
+function ordCard(o, price) {
+  const st = ST_E[o.ma_trang_thai] || [o.trang_thai, ""], open = o.ma_trang_thai === "CHO_KHOP" || o.ma_trang_thai === "DANG_CHAY";
+  const far = price && o.entry ? (o.entry - price) / price * 100 : null, slFar = price && o.sl ? (o.sl - price) / price * 100 : null;
+  const cells = open
+    ? [["Entry", px(o.entry)], ["SL", px(o.sl)], o.ma_trang_thai === "CHO_KHOP" ? ["Cách giá", nul(far) ? "–" : sign(far, 2) + "%"] : ["SL cách giá", nul(slFar) ? "–" : sign(slFar, 2) + "%"]]
+    : [["Entry", px(o.entry)], ["Kết quả", nul(o.ket_qua_r) ? "–" : sign(o.ket_qua_r, 2) + "R"], ["Lãi / lỗ", nul(o.lai_lo) ? "–" : sign(o.lai_lo, 2) + " $"]];
+  return `<div class="ord"><div class="hd"><b>#${o.id}</b>${pill(o.huong)}<span class="sub">${esc(o.luc || "")}</span><span class="st2 ${st[1]}">${esc(st[0])}</span></div>
+    <div class="nums">${cells.map(([k, v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>
+    <div class="sub" style="margin-top:8px">Khối lượng ${num(o.khoi_luong, 0)} USDT${o.phi ? ` · phí + funding ${num(o.phi, 2)} $` : ""}${o.ly_do_huy ? ` · ${esc(o.ly_do_huy)}` : ""}${o.da_chot ? ` · đã chốt TP${o.da_chot}` : ""}</div></div>`;
+}
+function viewLenh(d) {
+  const fw = d.futures, e = fw && fw.ban && fw.ban.E, m = d.thi_truong, price = m && m.gia;
+  const L = d.lenh || [], run = L.filter((o) => o.ma_trang_thai === "DANG_CHAY"), wait = L.filter((o) => o.ma_trang_thai === "CHO_KHOP");
+  const done = L.filter((o) => !["DANG_CHAY", "CHO_KHOP"].includes(o.ma_trang_thai));
+  if (wait.length && price) wait.sort((x, y) => Math.abs(x.entry - price) - Math.abs(y.entry - price));    // gần giá nhất lên trước
+  let h = "";
+  if (m) {
+    const k4 = (m.khung || {})["4h"] || {}, k1 = (m.khung || {})["1h"] || {};
+    h += `<section class="card"><div class="price"><div><div class="label" style="margin:0">${esc(m.ma)}</div><div class="big">${px(m.gia)}</div><div class="sub">${esc(m.luc || "")}</div></div>
+      <div style="text-align:right"><div class="sub">Lệnh E chờ gần nhất</div><b style="font-size:16px">${wait.length ? px(wait[0].entry) : "–"}</b>
+      <div class="sub">${wait.length ? sign((wait[0].entry - price) / price * 100, 2) + "% · " + esc(wait[0].huong) : "không có lệnh chờ"}</div></div></div>
+      <div class="trend"><div><div class="k">Swing 4H</div><b>${esc(k4.swing || "–")}</b></div><div><div class="k">Swing 1H</div><b>${esc(k1.swing || "–")}</b></div>
+        <div><div class="k">Internal 4H</div><b>${esc(k4.internal || "–")}</b></div><div><div class="k">Vùng giá 4H</div><b>${esc(k4.vung || "–")}</b></div></div></section>`;
+  }
+  if (e) {
+    const wr = nul(e.winrate) ? "–" : Math.round(e.winrate * 100) + "%";
+    h += `<section class="kpi">
+      <div class="tile"><div class="k">Ví lệnh E (ảo)</div><div class="v">${num(e.so_du, 0)}</div><div class="k2 ${cls(e.lai_pct)}">${sign(e.lai_pct)}% · vốn ${num(e.von, 0)}</div></div>
+      <div class="tile"><div class="k">Tổng R</div><div class="v ${cls(e.tong_r)}">${sign(e.tong_r, 2)}</div><div class="k2 sub">PF ${nul(e.pf) ? "–" : num(e.pf, 2)} · sụt ${nul(e.sut_giam_r) ? "–" : num(e.sut_giam_r, 1) + "R"}</div></div>
+      <div class="tile"><div class="k">Winrate</div><div class="v">${wr}</div><div class="k2 sub">thắng ${e.thang} · thua ${e.thua} · hủy ${e.huy}</div></div>
+      <div class="tile"><div class="k">Đang mở</div><div class="v">${e.dang_mo}</div><div class="k2 sub">rủi ro ${num(fw.rui_ro_moi_lenh, 0)} $/lệnh</div></div></section>`;
+  } else {
+    h += `<section class="card empty">Ví futures (lệnh E) chưa bật</section>`;
+  }
+  const msgs = (d.thong_bao || []).filter((n) => ["lenh", "lenh_e", "bien_dong", "pha_cau_truc"].includes(n.loai));
+  h += subTabs("esub", ESUB, [["chay", "Đang chạy", run.length], ["cho", "Chờ khớp", wait.length], ["xong", "Đã đóng", done.length], ["tin", "Tin", msgs.length]]);
+  if (ESUB === "tin") {
+    h += `<section class="card">${msgs.length ? msgs.map((n) => `<div class="msg"><div class="row"><b>${esc(n.tieu_de)}</b><span class="sub" style="white-space:nowrap">${esc(n.luc)}</span></div>${n.noi_dung ? `<pre>${esc(n.noi_dung)}</pre>` : ""}</div>`).join("")
+      : `<div class="empty">Chưa có tin</div>`}</section>`;
+  } else {
+    const list = ESUB === "cho" ? wait : ESUB === "xong" ? done : run;
+    const empty = {chay: "Không có lệnh E đang chạy", cho: "Không có lệnh E chờ khớp", xong: "Chưa có lệnh E đã đóng"}[ESUB] || "";
+    h += list.length ? list.map((o) => ordCard(o, price)).join("") : `<section class="card empty">${empty}</section>`;
+  }
+  h += note("Lệnh E (code, không họp): OB 1H thuận swing, cú đẩy ≥ 0,75 ATR, OB > 1 ATR; Entry mép gần OB, SL ngoài mép xa 0,25 ATR; không TP – lời 2R dời SL về Entry, mỗi 1R thêm dời lên 1R. Có lệnh mới, khớp, dời SL, chạm SL đều báo Telegram.");
+  return h;
+}
+
+// =====================================================================
+// GỬI LỆNH QUA GITHUB + TỰ CẬP NHẬT (giữ như bản cũ)
+// =====================================================================
+const MAX_WAIT_MS = 8 * 60000, FIRST_POLL_MS = 60000, POLL_MS = 20000;
+let WATCH = null;
+function jget(k) { try { return JSON.parse(store.get(k) || "null"); } catch (_) { return null; } }
+function pendingInfo() { const p = jget("qbk_sent"); return p && Date.now() - p.t < MAX_WAIT_MS ? p : null; }
+function queued() { const q = jget("qbk_queue"); return Array.isArray(q) ? q : []; }
+const mmss = (ms) => { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function lucMs(s) {                    // "HH:MM DD/MM" (giờ VN của bot) → mốc thời gian trên máy
+  const m = /^(\d{1,2}):(\d{2}) (\d{1,2})\/(\d{1,2})/.exec(s || ""); if (!m) return 0;
+  const now = new Date(), d = new Date(now.getFullYear(), +m[4] - 1, +m[3], +m[1], +m[2]);
+  if (d - now > 86400000) d.setFullYear(d.getFullYear() - 1);
+  return d.getTime();
+}
+function runDone(p) {                  // bot chạy xong lệnh gửi: có thông báo "📱 Lệnh từ app: <dòng đầu>" sau lúc gửi
+  const ln = (p.lenh || [])[0]; if (!ln) return true;
+  const key = ln.slice(0, 40);
+  return (DATA.thong_bao || []).some((n) => n.loai === "app_lenh" && (n.tieu_de || "").includes(key) && lucMs(n.luc) >= p.t - 60000);
+}
+async function finishRun(p, ok) {
+  clearTimeout(WATCH);
+  store.del("qbk_sent");
+  if (ok !== null) store.set("qbk_done", JSON.stringify({t: Date.now(), luc: p.luc, ok}));
+  const q = queued();
+  render();
+  if (q.length && TOKEN) { store.del("qbk_queue"); if (!(await dispatch(q))) { store.set("qbk_queue", JSON.stringify(q)); render(); } }
+}
+function watchRun() {
+  clearTimeout(WATCH);
+  const p = jget("qbk_sent"); if (!p || !PASS) return;
+  const age = Date.now() - p.t;
+  if (age >= MAX_WAIT_MS) { finishRun(p, p.lenh && age < MAX_WAIT_MS + 300000 ? false : null); return; }
+  WATCH = setTimeout(async () => {
+    const before = DATA.cap_nhat;
+    try { DATA = await load(PASS); } catch (_) {}
+    const cur = jget("qbk_sent");
+    if (!cur || cur.t !== p.t) return;
+    if (runDone(cur)) { await finishRun(cur, true); return; }
+    if (DATA.cap_nhat !== before) render();
+    watchRun();
+  }, Math.max(POLL_MS, FIRST_POLL_MS - age));
+}
+function runBar() {
+  const p = pendingInfo(), q = queued(), dn = jget("qbk_done");
+  if (p) return `<div class="runbar" role="status"><span class="spin" aria-hidden="true"></span><div><b>Bot đang chạy lệnh gửi lúc ${esc(p.luc)}</b> · <span id="runSec" data-t="${p.t}">${mmss(Date.now() - p.t)}</span>
+    <div class="sub">${esc((p.lenh || []).join(" · "))} – thường xong sau 2–5 phút, app tự cập nhật.${q.length ? `<br>Chờ gửi tiếp: <b>${esc(q.join(" · "))}</b>` : ""}</div></div></div>`;
+  if (dn && Date.now() - dn.t < 90000) return dn.ok
+    ? `<div class="runbar ok" role="status" id="doneBar" data-t="${dn.t}">✅ <div><b>Bot đã chạy xong lệnh gửi lúc ${esc(dn.luc)}</b><div class="sub">Câu trả lời ở mục Cài đặt (⚙️) và Telegram.</div></div></div>`
+    : `<div class="runbar warn" role="status" id="doneBar" data-t="${dn.t}">⚠️ <div><b>Chưa thấy kết quả lệnh gửi lúc ${esc(dn.luc)} sau 8 phút</b><div class="sub">Bấm ⟳ để tải lại; nếu vẫn không có, xem tab Actions trên GitHub.</div></div></div>`;
+  if (q.length) return `<div class="runbar warn" role="status">🕒 <div><b>Còn lệnh chưa gửi được</b><div class="sub">${esc(q.join(" · "))}</div></div></div>`;
+  return autoBar();
+}
+setInterval(() => {
+  const el = document.getElementById("runSec"); if (el) el.textContent = mmss(Date.now() - +el.dataset.t);
+  const dn = document.getElementById("doneBar"); if (dn && Date.now() - +dn.dataset.t >= 90000) dn.remove();
+}, 1000);
+async function sendCommands(text) {
+  const lines = text.split("\n").map((x) => x.trim()).filter(Boolean);
+  if (!lines.length) return false;
+  if (!TOKEN) { alert("Chưa có token gửi lệnh. Nhập token ở mục Cài đặt (⚙️)."); return false; }
+  const p = pendingInfo();
+  if (!p) return dispatch(lines);
+  const q = queued(), add = lines.filter((x) => !q.includes(x) && !(p.lenh || []).includes(x));
+  if (!add.length) { alert("Lệnh này đã gửi rồi, bot đang xử lý."); return true; }
+  if (q.length + add.length > 10) { alert("Hàng chờ tối đa 10 lệnh, đợi bot chạy xong rồi gửi tiếp nhé."); return false; }
+  store.set("qbk_queue", JSON.stringify([...q, ...add]));
+  render();
+  return true;
+}
+async function dispatch(lines) {
+  const c = DATA.dieu_khien, lenh = lines.slice(0, 10);
+  let r;
+  try {
+    r = await fetch(`https://api.github.com/repos/${c.repo}/actions/workflows/${c.workflow}/dispatches`, {
+      method: "POST", headers: {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+                                "X-GitHub-Api-Version": "2022-11-28"},
+      body: JSON.stringify({ref: c.ref, inputs: {lenh: lenh.join("\n")}})});
+  } catch (_) { alert("Không gửi được: mất mạng, thử lại sau."); return false; }
+  if (r.status === 204) {
+    store.set("qbk_sent", JSON.stringify({t: Date.now(), luc: new Date().toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit"}), lenh}));
+    store.del("qbk_done");
+    render();
+    watchRun();
+    return true;
+  }
+  const msg = {401: "Token sai hoặc đã hết hạn", 403: "Token không có quyền Actions: Read and write", 404: "Token chưa được cấp quyền cho repo QBK-Company", 422: "Workflow chưa nhận lệnh (cần Merge bản mới nhất)"}[r.status];
+  alert("Không gửi được: " + (msg || ("lỗi " + r.status)));
+  return false;
+}
+// Tự cập nhật khi mở app: sau 07:30 giờ VN mà Smart Money hôm nay chưa gom xong → bấm qbk-radar.yml;
+// không thì dữ liệu cũ quá 4 giờ 15 phút → bấm qbk.yml. Đang có lượt chạy thì thôi. Mỗi 20 phút tối đa 1 lần thử.
+const AUTO_GAP_MS = 20 * 60000, AUTO_STALE_MS = (4 * 60 + 15) * 60000, AUTO_SHOW_MS = 60 * 60000;
+let AUTO_BUSY = false;
+function autoNeed(d, now) {
+  const n = new Date(now), today = n.toISOString().slice(0, 10), R = d.radar;
+  if (n.getUTCHours() * 60 + n.getUTCMinutes() >= 30 && !(R && R.ngay === today && R.dang_gom === false)) return "qbk-radar.yml";
+  if (d.cap_nhat_ms && now - d.cap_nhat_ms > AUTO_STALE_MS) return "qbk.yml";
+  return null;
+}
+async function autoRun() {
+  if (AUTO_BUSY || !TOKEN || !PASS || !DATA || !DATA.dieu_khien || pendingInfo()) return;
+  const now = Date.now(), last = jget("qbk_auto");
+  if (last && now - last.t < AUTO_GAP_MS) return;
+  const wf = autoNeed(DATA, now);
+  if (!wf) return;
+  AUTO_BUSY = true;
+  try {
+    const c = DATA.dieu_khien, api = `https://api.github.com/repos/${c.repo}/actions`;
+    const h = {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
+    const luc = new Date(now).toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit"});
+    const rr = await fetch(`${api}/runs?per_page=10`, {headers: h});
+    if (!rr.ok) { store.set("qbk_auto", JSON.stringify({t: now, wf: "loi", st: rr.status})); return; }
+    if (((await rr.json()).workflow_runs || []).some((x) => x.status !== "completed")) {
+      store.set("qbk_auto", JSON.stringify({t: now, wf: "dang_chay", luc})); return;
+    }
+    const body = wf === "qbk-radar.yml" ? {ref: c.ref, inputs: {nguon: "app"}} : {ref: c.ref};
+    const r = await fetch(`${api}/workflows/${wf}/dispatches`, {method: "POST", headers: h, body: JSON.stringify(body)});
+    store.set("qbk_auto", JSON.stringify(r.status === 204 ? {t: now, wf, luc} : {t: now, wf: "loi", st: r.status}));
+    if (r.status === 204) render();
+  } catch (_) { /* mất mạng: lần mở sau thử lại */ } finally { AUTO_BUSY = false; }
+}
+function autoBar() {
+  const a = jget("qbk_auto");
+  if (!a || !["qbk.yml", "qbk-radar.yml"].includes(a.wf) || Date.now() - a.t >= AUTO_SHOW_MS || (DATA.cap_nhat_ms || 0) > a.t) return "";
+  const sm = a.wf === "qbk-radar.yml";
+  return `<div class="runbar" role="status"><span class="spin" aria-hidden="true"></span><div><b>Đang tự cập nhật ${sm ? "Smart Money" : "dữ liệu"} (bấm lúc ${esc(a.luc || "")})</b>
+    <div class="sub">Lịch chạy GitHub bị lỡ nên app tự bấm chạy. ${sm ? "Smart Money gom khoảng 20–40 phút rồi tự đưa lên app; trong lúc chờ vẫn hiện bản đủ gần nhất" : "Thường xong sau 3–5 phút"} – app tự tải lại.</div></div></div>`;
+}
+// token được mã hóa bằng mật khẩu app rồi mới lưu trên máy
+async function aesKey(pass, salt, usage) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name: "PBKDF2", salt, iterations: 210000, hash: "SHA-256"}, base, {name: "AES-GCM", length: 256}, false, [usage]);
+}
+const toB64 = (u8) => btoa(String.fromCharCode(...u8));
+async function saveToken(tok) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv}, await aesKey(PASS, salt, "encrypt"), new TextEncoder().encode(tok)));
+  store.set("qbk_tok", JSON.stringify({salt: toB64(salt), iv: toB64(iv), ct: toB64(ct)}));
+  TOKEN = tok;
+}
+async function loadToken() {
+  const raw = store.get("qbk_tok"); if (!raw) return null;
+  try { const b = JSON.parse(raw);
+    const pt = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(b.iv)}, await aesKey(PASS, b64(b.salt), "decrypt"), b64(b.ct));
+    return new TextDecoder().decode(pt); } catch (_) { return null; }
+}
+function viewCaiDat(d) {
+  const p = pendingInfo(), replies = (d.thong_bao || []).filter((n) => ["app_lenh", "tra_loi"].includes(n.loai)).slice(0, 5), off = !TOKEN ? "disabled" : "";
+  const quick = [["/lenh", "Lệnh đang mở"], ["/diema", "Điểm A hôm nay"], ["/spota", "Trạng thái Spot A"], ["/bantin", "Bản tin ngay"]];
+  return `<section class="card"><div class="label">Gửi lệnh cho bot</div>
+    ${TOKEN ? "" : `<div class="banner" style="margin-top:0">Chưa cài token gửi lệnh (ô bên dưới).</div>`}
+    <div class="grid2">${quick.map(([c, t]) => `<button class="btn ghost" data-send="${c}" ${off}>${t}<br><span class="sub">${c}</span></button>`).join("")}</div>
+    <label for="cmdBox" class="sr-only">Lệnh</label>
+    <textarea id="cmdBox" style="margin-top:10px" placeholder="Gõ lệnh, mỗi dòng một lệnh (ví dụ /lenh)">${esc(DRAFT)}</textarea>
+    <div class="row" style="margin-top:10px"><span class="sub">${p ? "Bot đang chạy – gửi thêm thì lệnh xếp hàng" : "Kết quả hiện sau khoảng 2–5 phút"}</span>
+      <button class="btn" id="sendBtn" style="flex:none" ${off}>${p ? "Xếp hàng" : "Gửi"}</button></div>
+    ${replies.length ? `<div style="margin-top:12px">${replies.map((n) => `<div class="reply"><div class="row"><b>${esc(n.tieu_de)}</b><span class="sub">${esc(n.luc)}</span></div>
+      <pre style="margin-top:4px">${esc(n.noi_dung)}</pre></div>`).join("")}</div>` : ""}</section>
+  <section class="card"><div class="label">Token GitHub</div>
+    <div class="sub" style="margin-bottom:10px">Token fine-grained cho repo QBK-Company, quyền <b>Actions: Read and write</b>. Được mã hóa bằng mật khẩu app và chỉ lưu trên máy này.
+    Có token thì khi lịch GitHub bị lỡ (dữ liệu cũ quá 4 giờ, hoặc sau 07:30 mà Smart Money chưa gom), app tự bấm chạy giúp.</div>
+    <label for="tokInp" class="sr-only">Token GitHub</label>
+    <input id="tokInp" class="inp" type="password" autocomplete="off" placeholder="${TOKEN ? "Đã có token (nhập để thay)" : "github_pat_..."}">
+    <div class="grid2" style="margin-top:10px"><button class="btn" id="tokSave">Lưu token</button><button class="btn red" id="tokDel" ${TOKEN ? "" : "disabled"}>Xóa token</button></div>
+    <div class="sub" style="margin-top:8px">${TOKEN ? "Trạng thái: đã cài, gửi lệnh được." : "Trạng thái: chưa cài."}</div>
+    <pre style="margin-top:10px">Cách tạo: github.com/settings/personal-access-tokens/new → Only select repositories → QBK-Company → Actions: Read and write → Generate token, dán vào ô trên.</pre></section>
+  <button class="btn red" style="width:100%" id="logout">Khóa app (đăng xuất)</button>`;
+}
+function markSent() {                  // nút đúng lệnh đang chạy / đang xếp hàng: đổi chữ, khóa để khỏi bấm trùng
+  const p = pendingInfo(), run = new Set((p && p.lenh) || []), q = new Set(queued());
+  document.querySelectorAll("#view [data-send]").forEach((b) => {
+    const c = b.dataset.send;
+    if (run.has(c)) { b.disabled = true; b.textContent = "⏳ Đã gửi"; }
+    else if (q.has(c)) { b.disabled = true; b.textContent = "🕒 Xếp hàng"; }
+  });
+}
+
+// =====================================================================
+// ĐIỀU HƯỚNG
+// =====================================================================
+function lampOf(v) { return v === "XANH" ? "#0a7f57" : v === "VANG" ? "#e08a00" : v === "DO" ? "#b3302a" : "#c3ccd6"; }
+function navState() { const r = typeof RD !== "undefined" ? RD : {}; return {qbk: 1, tab: TAB, rv: r.view || null, rs: r.sym || null, rp: r.pop || null}; }
+function sameNav(a, b) { return !!a && !!b && ["tab", "rv", "rs", "rp"].every((k) => (a[k] ?? null) === (b[k] ?? null)); }
+function navPush(sub) {                // gọi SAU khi đã đổi màn: nút quay lại của điện thoại về màn trước trong app
+  const s = navState(), cur = history.state;
+  if (sameNav(cur, s)) return;
+  if (sub) s.sub = 1;
+  history.pushState(s, "");
+}
+function navUp(apply) {                // nút "‹ quay lại" trong app (chi tiết token Smart Money)
+  if (history.state && history.state.sub) { history.back(); return; }
+  apply(); render(); history.replaceState(navState(), "");
+}
+window.addEventListener("popstate", (e) => {
+  const s = e.state;
+  if (!s || !s.qbk || !PASS) return;
+  if (sameNav(s, navState())) return;
+  TAB = TITLES[s.tab] ? s.tab : "coin";
+  if (typeof RD !== "undefined") { if (s.rv) RD.view = s.rv; RD.sym = s.rs || null; RD.pop = s.rp || null; if (typeof rdSave === "function") rdSave(); }
+  if (TAB !== "caidat") store.set("qbk_tab", TAB);
+  render(); window.scrollTo(0, 0);
+});
+function render() {
+  $("#updated").textContent = "Cập nhật " + DATA.cap_nhat;
+  $("#title").textContent = TITLES[TAB] || "QBK";
+  document.querySelectorAll(".bnav [data-tab]").forEach((b) => {
+    const on = b.dataset.tab === TAB;
+    b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "page" : "false");
+  });
+  $("#ldCoin").style.background = lampOf((DATA.spot_a || {}).den);
+  const run = (DATA.lenh || []).some((o) => o.ma_trang_thai === "DANG_CHAY");
+  $("#ldE").style.display = run ? "" : "none";             // chấm xanh: có lệnh E đang chạy
+  $("#ldE").style.background = "#1f5eff";
+  const V = {coin: viewCoin, lenh: viewLenh, caidat: viewCaiDat,         // radar.js chưa tải xong thì hiện vòng chờ
+             radar: (d) => typeof viewRadar === "function" ? viewRadar(d) : `<section class="card"><div class="row" style="justify-content:flex-start;gap:10px"><div class="spin"></div><b>Đang tải Smart Money…</b></div></section>`};
+  $("#view").innerHTML = runBar() + (V[TAB] || viewCoin)(DATA);
+  markSent();
+}
+async function openApp(pass, remember) {
+  DATA = await load(pass);
+  PASS = pass;
+  TOKEN = await loadToken();
+  if (remember) store.set("qbk_pw", pass);
+  $("#lock").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  TAB = store.get("qbk_tab");
+  if (!TITLES[TAB] || TAB === "caidat") TAB = "coin";        // mục cũ (Tín hiệu, Quỹ, Họp...) đã bỏ: về Coin A
+  CSUB = ["uv", "giu", "tim", "lenh"].includes(store.get("qbk_csub")) ? store.get("qbk_csub") : "uv";
+  ESUB = ["chay", "cho", "xong", "tin"].includes(store.get("qbk_esub")) ? store.get("qbk_esub") : "chay";
+  render();
+  history.replaceState(navState(), "");
+  if (typeof loadRadar === "function") loadRadar();         // tải ngầm Smart Money ngay khi mở app (chưa cần bấm vào mục)
+  watchRun();
+  autoRun();
+}
+function goTab(t) {
+  TAB = t;
+  if (t !== "caidat") store.set("qbk_tab", t);
+  render(); navPush(); window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-tab],[data-csub],[data-esub],[data-uvall],[data-send],[data-copy],#sendBtn,#tokSave,#tokDel,#logout");
+  if (!t) return;
+  if (t.dataset.tab) { goTab(t.dataset.tab); return; }
+  if (t.dataset.csub) { CSUB = t.dataset.csub; store.set("qbk_csub", CSUB); render(); return; }
+  if (t.dataset.esub) { ESUB = t.dataset.esub; store.set("qbk_esub", ESUB); render(); return; }
+  if (t.dataset.uvall) { UVALL = !UVALL; render(); return; }
+  if (t.dataset.send) { if (confirm(t.dataset.ask || ("Gửi lệnh " + t.dataset.send + "?"))) await sendCommands(t.dataset.send); return; }
+  if (t.id === "sendBtn") { const v = $("#cmdBox").value; t.disabled = true; if (await sendCommands(v)) { DRAFT = ""; render(); } else t.disabled = false; return; }
+  if (t.id === "tokSave") { const v = $("#tokInp").value.trim(); if (!v) return; await saveToken(v); render(); return; }
+  if (t.id === "tokDel") { store.del("qbk_tok"); TOKEN = null; render(); return; }
+  if (t.id === "logout") { store.del("qbk_pw"); location.reload(); return; }
+  if (t.dataset.copy) { try { await navigator.clipboard.writeText(t.dataset.copy); t.textContent = "Đã chép"; } catch (_) { t.textContent = "Không chép được"; } }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "cmdBox") DRAFT = e.target.value;
+  if (e.target.id === "aSearch") { AQ = e.target.value; const box = $("#aList"); if (box && DATA.spot_a) box.innerHTML = aList(DATA.spot_a); }
+});
+$("#lockForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#lockMsg").textContent = "Đang giải mã…";
+  try { await openApp($("#pw").value, $("#remember").checked); $("#lockMsg").textContent = ""; }
+  catch (err) { $("#lockMsg").textContent = err.name === "OperationError" ? "Sai mật khẩu" : (err.message || "Không mở được"); }
+});
+$("#refresh").addEventListener("click", async () => {
+  try { DATA = await load(PASS); if (typeof loadRadar === "function") loadRadar(true); render(); autoRun(); } catch (err) { alert(err.message); }
+});
+$("#settings").addEventListener("click", () => goTab("caidat"));
+async function refreshData() {          // tải lại dữ liệu; không vẽ lại khi đang gõ để khỏi mất chữ
+  if (!PASS || !DATA || document.visibilityState !== "visible") return;
+  try {
+    const d = await load(PASS);
+    if (d.cap_nhat === DATA.cap_nhat) return;
+    DATA = d;
+    const a = document.activeElement;
+    if (a && (["aSearch", "cmdBox", "tokInp", "rdQ"].includes(a.id) || (a.dataset && (a.dataset.rq || a.dataset.rpk)))) return;
+    render(); autoRun();
+  } catch (_) {}
+}
+setInterval(refreshData, 5 * 60 * 1000);   // tự tải lại mỗi 5 phút
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (Date.now() - LAST_LOAD > 2 * 60 * 1000) refreshData();   // mở lại app từ nền: lấy số mới luôn
+  watchRun(); autoRun();
+});
+(async () => { const p = store.get("qbk_pw"); if (p) { try { await openApp(p, true); } catch (_) { store.del("qbk_pw"); } } })();
+</script>
+<script src="radar.js"></script>
+</body>
+</html>
